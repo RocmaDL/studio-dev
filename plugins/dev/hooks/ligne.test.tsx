@@ -83,3 +83,14 @@ test('suit la fonctionnalité la plus récente de docs/features', async ($, on) 
   expect(texts[1]).toBe('Fonctionnalité « export-pdf » · en cours : Choix techniques et ADR · 3/10 faites · sautées : Marché, UX')
   await ui.unmount()
 })
+
+test('une commande déjà prise n’empêche pas le bandeau', async ($, on) => {
+  project({ '/p': [f('PRD.md')] })(on)
+  on('command.register', () => {
+    throw new Error('déjà prise')
+  })
+  await $.session.start({ cwd: '/p', surface: 'terminal', isInteractive: true })
+  const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  expect((await ui.findAll({ type: 'Text' })).map(t => t.text)[1]).toContain('Projet · en cours')
+  await ui.unmount()
+})

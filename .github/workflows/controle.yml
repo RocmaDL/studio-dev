@@ -1,0 +1,77 @@
+name: Contrôle
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  textes:
+    name: Textes, liens et parité
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 outils/controler.py
+
+  noyau:
+    name: Garde-fous et mémoire (${{ matrix.systeme }}, Node ${{ matrix.node }})
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [ubuntu-latest, macos-latest, windows-latest]
+        node: [20, 24]
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test plugins/dev/essais/*.test.mjs
+
+  plugins:
+    name: Plugins valides et installables (${{ matrix.systeme }})
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code
+      - name: Valider et essayer
+        run: |
+          claude plugin validate --strict .
+          for plugin in plugins/*/; do
+            claude plugin validate --strict "$plugin"
+            claude plugin test "$plugin"
+          done
+      - name: Installer dans un dossier neuf
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/neuf"
+          claude plugin marketplace add ./
+          claude plugin install dev@studio-dev
+          claude plugin list | grep "dev@studio-dev"

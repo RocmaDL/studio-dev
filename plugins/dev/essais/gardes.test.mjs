@@ -123,6 +123,8 @@ test('preuve avant de conclure', () => {
   assert.match(manque(noter(e, 'Bash', { command: 'npx vitest run' }, false)), /échec/)
   assert.match(manque(noter(e, 'Bash', { command: 'echo npm test' }, true)), /aucun contrôle/)
   assert.match(manque(noter(noter(e, 'Bash', { command: 'npm test' }, true), 'Write', { file_path: 'b.py' }, true)), /aucun contrôle/)
+  assert.match(manque(noter({}, 'Bash', { command: 'cat > src/a.py <<FIN\nx = 1\nFIN' }, true)), /aucun contrôle/)
+  assert.equal(manque(noter({}, 'Bash', { command: 'ls > liste.txt; sort < a.py' }, true)), undefined)
   assert.equal(manque({ ...e, relances: 2 }), undefined)
   assert.equal(manque(nouvelleDemande(noter(e, 'Bash', { command: 'npm test' }, true))), undefined)
 })

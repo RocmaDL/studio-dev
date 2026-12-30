@@ -246,9 +246,10 @@ function summary(l: Line): string {
   return parts.join(' · ')
 }
 
+/** Une commande déjà prise par une autre extension reste à elle : le panneau s’affiche quand même. */
 export async function demarrerLigne($: EngineInterface): Promise<void> {
-  await $.command.register({ name: 'etape', description: 'Ligne de projet : /etape <étape> fait|saute|encours|auto' })
-  await $.command.register({ name: 'etapes', description: 'Afficher ou masquer la ligne de projet' })
+  await $.command.register({ name: 'etape', description: 'Ligne de projet : /etape <étape> fait|saute|encours|auto' }).catch(() => {})
+  await $.command.register({ name: 'etapes', description: 'Afficher ou masquer la ligne de projet' }).catch(() => {})
   await refresh($)
 }
 

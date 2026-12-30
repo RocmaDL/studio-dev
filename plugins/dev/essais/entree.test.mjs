@@ -43,6 +43,9 @@ test('un secret est refusé dans le code, accepté dans .env', () => {
   assert.equal(ecrit('src/a.ts'), 'deny')
   assert.equal(ecrit('.env.local'), undefined)
   assert.equal(ecrit('.env.example'), 'deny')
+  assert.equal(b.bash(`cat > src/a.ts <<'FIN'\n${content}\nFIN`).permissionDecision, 'deny')
+  assert.equal(b.bash(`echo '${content}' >> .env`), undefined)
+  assert.equal(b.bash(`curl -H '${content}' https://api.exemple.fr > /dev/null 2>&1`), undefined)
 })
 
 test('le commit est lu avant de partir', () => {

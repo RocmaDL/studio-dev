@@ -1,5 +1,5 @@
 // Pas de « c’est fini » sans contrôle : on retient l’ordre des changements et des contrôles.
-import { appels } from './commandes.mjs'
+import { appels, ecrits } from './commandes.mjs'
 import { estCode } from './fichiers.mjs'
 
 export const RELANCES_MAX = 2
@@ -22,12 +22,16 @@ export const nouvelleDemande = etat => ({ ...etat, relances: 0, ...(etat.relance
 
 export function noter(etat, outil, entree, aReussi) {
   const rang = (etat.rang ?? 0) + 1
+  const change = chemins => ({ ...etat, rang, change: rang, fichiers: [...new Set([...(etat.fichiers ?? []), ...chemins])].slice(-30), depuisSuivi: (etat.depuisSuivi ?? 0) + 1 })
   if (/^(Edit|Write|MultiEdit|NotebookEdit)$/.test(outil)) {
     const chemin = entree.file_path ?? entree.notebook_path
     if (!aReussi || !estCode(chemin)) return etat
-    return { ...etat, rang, change: rang, fichiers: [...new Set([...(etat.fichiers ?? []), chemin])].slice(-30), depuisSuivi: (etat.depuisSuivi ?? 0) + 1 }
+    return change([chemin])
   }
-  return estControle(outil, entree) ? { ...etat, rang, controle: rang, enEchec: !aReussi } : etat
+  if (estControle(outil, entree)) return { ...etat, rang, controle: rang, enEchec: !aReussi }
+  if (!/^(Bash|PowerShell)$/.test(outil) || !aReussi) return etat
+  const code = ecrits(entree.command ?? '', { estPowerShell: outil === 'PowerShell' }).filter(estCode)
+  return code.length ? change(code) : etat
 }
 
 /** Ce qui manque pour conclure, ou rien. */

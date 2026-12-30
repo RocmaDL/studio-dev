@@ -74,7 +74,7 @@ export function segments(commande, { estPowerShell = false } = {}) {
       }
       finMot()
       while (/[<>&]/.test(texte[i + 1] ?? '')) i += 1
-      mots.push('>')
+      mots.push(c)
     } else if (SEPARATEURS.has(c)) finSegment()
     else if (/\s/.test(c)) finMot()
     else {
@@ -92,7 +92,7 @@ export function appels(commande, options = {}) {
   for (const mots of segments(commande, options)) {
     const utiles = []
     for (let i = 0; i < mots.length; i += 1) {
-      if (mots[i] === '>') i += 1
+      if (mots[i] === '>' || mots[i] === '<') i += 1
       else utiles.push(mots[i])
     }
     let estApresLanceur = false
@@ -108,6 +108,13 @@ export function appels(commande, options = {}) {
     else tous.push({ nom, args: utiles })
   }
   return tous
+}
+
+/** Fichiers écrits par une redirection ou par `tee`. */
+export function ecrits(commande, options = {}) {
+  const parRedirection = segments(commande, options).flatMap(mots => mots.filter((_, i) => mots[i - 1] === '>'))
+  const parTee = appels(commande, options).filter(a => /^(tee|set-content|add-content|out-file)$/i.test(a.nom)).flatMap(a => a.args.filter(x => !x.startsWith('-')))
+  return [...parRedirection, ...parTee].filter(f => !/^(\d+|\$null|\/dev\/\w+)$/i.test(f))
 }
 
 const JETABLES = /^(node_modules|dist|build|out|\.next|\.nuxt|\.output|\.svelte-kit|\.turbo|\.cache|\.parcel-cache|\.vite|coverage|target|__pycache__|\.pytest_cache|\.venv|venv|playwright-report|test-results|graphify-out|\.godot)$/

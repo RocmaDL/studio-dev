@@ -234,7 +234,7 @@ function textTree(crew: Crew[]): string[] {
 }
 
 export async function demarrerEquipage($: EngineInterface, estOuvert: boolean): Promise<void> {
-  await $.command.register({ name: 'equipage', description: 'Ouvrir le panneau Équipage (sous-agents et tâches)' })
+  await $.command.register({ name: 'equipage', description: 'Ouvrir le panneau Équipage (sous-agents et tâches)' }).catch(() => {})
   if (estOuvert) void $.ui.open({ id: PANE, title: TITLE })
   $.clock.every(TICK_MS, () => void refresh($).catch(() => {}))
 }

@@ -44,7 +44,7 @@ async function relire($: EngineInterface): Promise<Carnet> {
 const nu = (texte: string) => texte.replace(/[*`]/g, '')
 
 export async function demarrerCarnet($: EngineInterface): Promise<void> {
-  await $.command.register({ name: 'carnet', description: 'Ouvrir le carnet : notions expliquées et choix techniques du projet' })
+  await $.command.register({ name: 'carnet', description: 'Ouvrir le carnet : notions expliquées et choix techniques du projet' }).catch(() => {})
 }
 
 export const carnet: Register = on => {

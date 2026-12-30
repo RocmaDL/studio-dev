@@ -7,7 +7,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cartesDans, ranger } from './lib/cartes.mjs'
 import { contexte, ignorerDansGit, noterReprise, projetDe, rafraichirCarte } from './lib/cerveau.mjs'
-import { commitDans, destructrice, installations } from './lib/commandes.mjs'
+import { commitDans, destructrice, ecrits, installations } from './lib/commandes.mjs'
 import { controlesDuCommit, secretsDuCommit } from './lib/commit.mjs'
 import { affaiblit, configAffaiblie } from './lib/essais.mjs'
 import { changerEtat, etatDe, lire, menage, reglage } from './lib/etat.mjs'
@@ -50,6 +50,8 @@ async function garder(e) {
     suite.push(
       ['destruction', true, () => demander(destructrice(commande, options) && `cette commande ${destructrice(commande, options)}`)],
       ['secrets', true, () => {
+        const dansTexte = secretsDans(commande.split('\n').filter(l => !l.includes('secret-factice')).join('\n'))
+        if (dansTexte.length && ecrits(commande, options).some(f => !estEnvPrive(f))) return { decision: 'deny', raison: `Écriture refusée : ${dansTexte[0].nature} en clair. Garde la valeur dans un fichier .env ignoré par Git et lis-la depuis une variable d’environnement.` }
         const c = commit()
         const trouves = c ? secretsDuCommit(c.dossier, c.ajouteAvant) : []
         return trouves.length ? { decision: 'deny', raison: `Commit refusé : ${trouves.slice(0, 5).join(' ; ')}. Mets la valeur dans un fichier .env ignoré par Git. Si elle a déjà été publiée, elle est à remplacer. Pour une fausse clé d’exemple, ajoute « secret-factice » sur la ligne.` } : undefined
