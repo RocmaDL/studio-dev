@@ -1,6 +1,6 @@
 # Studio Dev : conception
 
-Date : 30/12/2026 · Statut : validé par Rocma le 30/12/2026 · Nom provisoire : `studio-dev`
+Date : 30/12/2026 · Statut : validé par RocmaDL le 30/12/2026 · Nom provisoire : `studio-dev`
 
 ## 1. Pourquoi
 
@@ -10,7 +10,7 @@ Un environnement Claude complet pour un développeur full stack junior, auto-ent
 - **passeur** : il glisse de petites explications, pour la culture générale ;
 - **associé marketing** : il teste l’idée sans complaisance, puis produit un dossier professionnel lisible par un débutant.
 
-Studio Dev deviendra aussi l’environnement quotidien de Rocma. Il doit donc couvrir tout ce que cet environnement fait aujourd’hui.
+Studio Dev deviendra aussi l’environnement quotidien de RocmaDL. Il doit donc couvrir tout ce que cet environnement fait aujourd’hui.
 
 ## 2. Objectifs
 
@@ -23,21 +23,21 @@ Studio Dev deviendra aussi l’environnement quotidien de Rocma. Il doit donc co
 ### Ce que le projet ne fait pas
 - Il ne remplace ni un avocat, ni un comptable, ni un audit de sécurité.
 - Il ne traduit pas ses textes : français uniquement.
-- Il ne délègue pas à Copilot ou Antigravity : cette habitude reste dans le `CLAUDE.md` personnel de Rocma.
+- Il ne délègue pas à Copilot ou Antigravity : cette habitude reste dans le `CLAUDE.md` personnel de RocmaDL.
 
 ### Ce qui en ferait un échec
 - Faire coder la personne, l’interroger ou lui faire la leçon. Aucun exercice, aucun quiz.
 - Lui poser une série de questions techniques auxquelles elle ne sait pas répondre.
 - Un dossier marketing rempli de chiffres inventés.
 - Un empilement de plugins aux méthodes contradictoires.
-- Perdre une capacité sans que Rocma l’ait vu et accepté.
+- Perdre une capacité sans que RocmaDL l’ait vu et accepté.
 
 ## 3. Approches étudiées
 
 | Approche | Pour | Contre |
 |---|---|---|
 | A. Installer ECC, Superpowers et Graphify tels quels | rapide, suivi par leurs auteurs | lourd, trois méthodes concurrentes ; une dépendance absente empêche le chargement |
-| **B. Refondre en noyau et packs (choisie par Rocma le 30/12/2026)** | une méthode, peu de tokens, en français | plus de travail ; nouveautés à reprendre à la main |
+| **B. Refondre en noyau et packs (choisie par RocmaDL le 30/12/2026)** | une méthode, peu de tokens, en français | plus de travail ; nouveautés à reprendre à la main |
 | C. Un seul plugin | installation simple | tout pèse à chaque session |
 
 ## 4. Architecture
@@ -63,7 +63,7 @@ La toute première tâche vérifie que les deux couches cohabitent dans un même
 
 **Mises à jour.** Celles des marketplaces de Claude Code, que l’installeur active. Rien de maison.
 
-**T3 Code.** Rocma y migre. Les mods n’y sont pas supposés disponibles, et le fonctionnement des hooks y reste à essayer dès l’étape 1. Chaque skill est utile sans le mod, et un script lie les skills dans `~/.agents/skills`, à relancer après une mise à jour. Le README dit ce qui marche et ce qui manque dans T3 Code.
+**T3 Code.** RocmaDL y migre. Les mods n’y sont pas supposés disponibles, et le fonctionnement des hooks y reste à essayer dès l’étape 1. Chaque skill est utile sans le mod, et un script lie les skills dans `~/.agents/skills`, à relancer après une mise à jour. Le README dit ce qui marche et ce qui manque dans T3 Code.
 
 ## 5. Méthode donnée à Claude
 
@@ -132,7 +132,7 @@ Un garde-fou en panne laisse passer et le dit, sauf pour les secrets et les comm
 
 ## 9. Zéro régression
 
-Référence : l’environnement de Rocma au 30/12/2026. La première étape la fige par un script qui lit `~/.claude` et n’en garde que des noms, des tailles et des versions. `parite/parite.json` liste chaque élément, sa destination et sa preuve. La CI échoue si un élément n’a pas de destination ou de preuve.
+Référence : l’environnement de RocmaDL au 30/12/2026. La première étape la fige par un script qui lit `~/.claude` et n’en garde que des noms, des tailles et des versions. `parite/parite.json` liste chaque élément, sa destination et sa preuve. La CI échoue si un élément n’a pas de destination ou de preuve.
 
 | Aujourd’hui | Devient |
 |---|---|
@@ -150,11 +150,11 @@ Référence : l’environnement de Rocma au 30/12/2026. La première étape la 
 | Voix off, musique, vidéo, Colab, PC léger | `dev-atelier` |
 | Serveur MCP Godot | `dev-jeux`, avec guide d’installation |
 | Stripe, serveurs de langage TypeScript et C, `agent-desktop`, `reverse-engineer-anything`, plugin Gemini | gardés tels quels, dans le catalogue |
-| WhatsApp, suivi client, `CLAUDE.md` personnel, secrets | restent chez Rocma, hors du dépôt |
+| Messagerie et suivi personnels, `CLAUDE.md` personnel, secrets | restent chez RocmaDL, hors du dépôt |
 
 **Preuve.** Pour un skill : la même demande, sans studio, avec l’ancien outil, puis avec le nouveau. Le nouveau doit faire au moins aussi bien sur des critères écrits avant l’essai. Pour un hook ou un mod : un test automatique. Un élément qui ne passe pas garde l’ancien outil.
 
-**Bascule.** Sauvegarde datée de `~/.claude`, puis désactivation des anciens plugins, sans désinstallation. Une commande de retour en arrière est écrite et essayée avant. Rien ne bascule sans l’accord de Rocma.
+**Bascule.** Sauvegarde datée de `~/.claude`, puis désactivation des anciens plugins, sans désinstallation. Une commande de retour en arrière est écrite et essayée avant. Rien ne bascule sans l’accord de RocmaDL.
 
 ## 10. Marché
 
@@ -180,7 +180,7 @@ Référence : l’environnement de Rocma au 30/12/2026. La première étape la 
 - Un bilan, proposé quand les leçons dépassent 40 lignes, fusionne et retire.
 - Le studio ne réécrit jamais ses propres fichiers installés. Il prépare un signalement pour le dépôt, envoyé après accord.
 - Chaque lundi, une action GitHub compare les versions d’ECC, de Superpowers et de Graphify, et signale les liens morts.
-- Un skill `alleger` mesure ce qui pèse au démarrage, connecteurs compris (environ 27 000 tokens chez Rocma, un seul essai), et propose quoi couper.
+- Un skill `alleger` mesure ce qui pèse au démarrage, connecteurs compris (environ 27 000 tokens chez RocmaDL, un seul essai), et propose quoi couper.
 
 ## 12. Licences et vie privée
 
@@ -195,7 +195,7 @@ Dépôt sous licence MIT. ECC et Superpowers sont en MIT, Graphify en Apache 2.0
 | 3 | `dev-marche` | un dossier complet sur une idée fictive, relu et sourcé |
 | 4 | `dev-jeux` et `dev-atelier` | parité prouvée |
 | 5 | installeurs, visite, guides, README | installation réussie dans un dossier neuf sur trois systèmes |
-| 6 | publication, puis bascule de Rocma | accord de Rocma pour chacune |
+| 6 | publication, puis bascule de RocmaDL | accord de RocmaDL pour chacune |
 
 Chaque étape donne quelque chose d’utilisable et fait l’objet de son propre plan.
 
