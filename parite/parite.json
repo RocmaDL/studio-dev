@@ -1,6 +1,6 @@
 {
  "releve": "2026-12-30",
- "livrees": 3,
+ "livrees": 4,
  "prives": 2,
  "sources": [
   {
@@ -361,7 +361,8 @@
      "nom": "market-research",
      "ko": 3,
      "vers": "dev-marche:etudier",
-     "etape": 3, "preuve": "parite/capacites.md"
+     "etape": 3,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
@@ -1080,8 +1081,9 @@
      "type": "skill",
      "nom": "colab",
      "ko": 14,
-     "vers": "dev-atelier",
-     "etape": 4
+     "vers": "dev-atelier:colab",
+     "etape": 4,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
@@ -1109,15 +1111,17 @@
      "type": "skill",
      "nom": "musique-bruitages",
      "ko": 105,
-     "vers": "dev-atelier",
-     "etape": 4
+     "vers": "dev-atelier:musique-bruitages",
+     "etape": 4,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "pc-leger",
      "ko": 4,
-     "vers": "dev-atelier",
-     "etape": 4
+     "vers": "dev-atelier:pc-leger",
+     "etape": 4,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
@@ -1146,15 +1150,17 @@
      "type": "skill",
      "nom": "video-presentation",
      "ko": 13389,
-     "vers": "dev-atelier",
-     "etape": 4
+     "vers": "dev-atelier:video-presentation",
+     "etape": 4,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "voix-off",
      "ko": 596,
-     "vers": "dev-atelier",
-     "etape": 4
+     "vers": "dev-atelier:voix-off",
+     "etape": 4,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "agent",
@@ -1243,8 +1249,9 @@
     {
      "type": "mcp",
      "nom": "godot",
-     "vers": "dev-jeux",
-     "etape": 4
+     "vers": "dev-jeux:godot",
+     "etape": 4,
+     "preuve": "parite/capacites.md"
     }
    ]
   },

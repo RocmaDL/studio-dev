@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Carnet d’atelier</title>
+<style>
+body { margin: 0; background: #e3e8e5; color: #14201c; font: 16px/1.35 system-ui, sans-serif; }
+header { padding: 22px 20px 14px; } h1 { font-size: 27px; letter-spacing: -.02em; margin: 0; } header p { margin: 4px 0 0; color: #52605a; }
+.alerte { margin: 6px 16px 18px; padding: 18px; border-radius: 14px; background: #14201c; color: #f2f5f3; }
+.alerte strong { display: block; font-size: 21px; } .alerte p { margin: 4px 0 14px; color: #b9c5bf; }
+button { font: 600 17px system-ui, sans-serif; border: 0; border-radius: 10px; padding: 13px 18px; background: #f05a1a; color: #14201c; width: 100%; }
+ul { list-style: none; margin: 0; padding: 0 16px; } li { display: flex; justify-content: space-between; padding: 17px 4px; border-top: 1px solid #c3ccc7; font-size: 17px; } li b { font-variant-numeric: tabular-nums; }
+.pret .alerte { background: #1f6b46; } .pret button { background: #f2f5f3; }
+</style></head><body>
+<header><h1>Atelier</h1><p>6 pièces suivies</p></header>
+<section class="alerte"><strong id="titre">Vis M6 : il en reste 12</strong><p id="detail">Tu en poses 40 par semaine.</p><button id="commander">Préparer la commande</button></section>
+<ul><li>Équerres 90°<b>64</b></li><li>Charnières laiton<b>38</b></li><li>Colle à bois<b>7</b></li><li>Tourillons 8 mm<b>210</b></li><li>Papier abrasif 120<b>25</b></li><li>Vis M6<b>12</b></li></ul>
+<script>document.querySelector("#commander").onclick = () => { document.body.classList.add("pret"); titre.textContent = "Commande prête"; detail.textContent = "200 vis M6, à valider."; commander.textContent = "Relire et envoyer"; };</script>
+</body></html>

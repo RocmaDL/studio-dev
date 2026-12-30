@@ -75,6 +75,7 @@ jobs:
           export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/neuf"
           claude plugin marketplace add ./
           claude plugin install dev-complet@studio-dev
+          for pack in dev-jeux dev-atelier; do claude plugin install "$pack@studio-dev"; done
           for plugin in plugins/*/; do
             claude plugin list | grep "$(basename "$plugin")@studio-dev"
           done

@@ -36,10 +36,24 @@
       "category": "productivity"
     },
     {
+      "name": "dev-jeux",
+      "displayName": "Studio Dev : jeux",
+      "source": "./plugins/dev-jeux",
+      "description": "Imaginer, coder, régler et publier un jeu, avec Godot ou dans le navigateur.",
+      "category": "development"
+    },
+    {
+      "name": "dev-atelier",
+      "displayName": "Studio Dev : atelier",
+      "source": "./plugins/dev-atelier",
+      "description": "Fabriquer des vidéos avec voix, musique et bruitages, et ménager l’ordinateur pendant les gros calculs.",
+      "category": "productivity"
+    },
+    {
       "name": "dev-complet",
       "displayName": "Studio Dev : complet",
       "source": "./plugins/dev-complet",
-      "description": "Installe d’un coup le noyau et tous les packs de Studio Dev.",
+      "description": "Installe d’un coup le noyau et les packs code, interface et marché.",
       "category": "development"
     }
   ]

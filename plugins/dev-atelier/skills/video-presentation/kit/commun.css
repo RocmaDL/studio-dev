@@ -1,0 +1,29 @@
+/* Base des films : scène à taille fixe, aperçu jouable, téléphone. Les couleurs et polices viennent du film. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #111; color: #eee; }
+body:not(.mode-rendu) { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; font-family: system-ui, sans-serif; }
+body.mode-rendu { width: var(--largeur); height: var(--hauteur); overflow: hidden; }
+.cadre { position: relative; overflow: hidden; }
+body.mode-rendu .cadre { width: var(--largeur); height: var(--hauteur); }
+.scene { position: absolute; left: 0; top: 0; width: var(--largeur); height: var(--hauteur); transform-origin: 0 0; overflow: hidden; perspective: 2400px; font-family: var(--police-film, system-ui); }
+.plan { position: absolute; inset: 0; transform-style: preserve-3d; }
+.abs { position: absolute; }
+.grand { position: absolute; font-weight: 800; letter-spacing: -.055em; line-height: .86; transform-origin: 0 50%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tel { position: absolute; width: 414px; height: 910px; border-radius: 52px; background: #0b0d10; box-shadow: 0 0 0 2px #44494f, 0 46px 90px -18px rgba(12, 18, 24, .38), 0 14px 30px rgba(12, 18, 24, .18); }
+.tel-ecran { position: absolute; inset: 12px; border-radius: 40px; overflow: hidden; background: #000; }
+.tel-couche { position: absolute; inset: 0; overflow: hidden; }
+.tel-barre { position: absolute; left: 0; right: 0; top: 0; height: 43px; z-index: 2; font: 600 15px/43px var(--police-film, system-ui); padding: 3px 34px 0; letter-spacing: -.01em; }
+.tel-barre::after { content: ""; position: absolute; right: 30px; top: 17px; width: 24px; height: 12px; border-radius: 4px; background: currentColor; }
+.tel-corps { position: absolute; left: 0; right: 0; top: 42px; height: 844px; overflow: hidden; }
+.tel-corps img, .decoupe img { position: absolute; left: 0; top: 0; width: 390px; display: block; }
+.tel-corps .tel-nav { top: auto; bottom: 0; }
+.tel-ilot { position: absolute; left: 50%; top: 21px; width: 108px; height: 30px; margin-left: -54px; border-radius: 20px; background: #000; z-index: 5; }
+.tel-doigt { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgba(20, 26, 32, .28); border: 3px solid rgba(255, 255, 255, .85); z-index: 6; }
+.decoupe { position: absolute; overflow: hidden; }
+.vignette { position: absolute; overflow: hidden; background: #fff; box-shadow: 0 0 0 1.5px rgba(30, 40, 50, .14), 0 18px 34px -10px rgba(12, 18, 24, .28); }
+.vignette img { position: absolute; left: 0; top: 0; width: 390px; }
+.vignette img.bas { top: auto; bottom: 0; }
+.sous-titre { position: absolute; left: 0; right: 0; bottom: 48px; margin: 0 auto; width: fit-content; max-width: 80%; text-align: center; font-size: 34px; font-weight: 600; color: #fff; background: rgba(8, 11, 15, .8); border-radius: 12px; padding: .35em .8em; z-index: 90; }
+.sous-titre[data-visible="non"], .sous-titre.cache { opacity: 0; }
+.commandes { display: flex; gap: 14px; align-items: center; background: #171b20; border-radius: 10px; padding: 10px 14px; font-size: 14px; width: min(960px, 96vw); }
+.commandes input[type=range] { flex: 1; }

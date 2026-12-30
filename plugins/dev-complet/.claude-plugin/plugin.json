@@ -1,8 +1,8 @@
 {
   "name": "dev-complet",
   "displayName": "Studio Dev : complet",
-  "version": "0.2.0",
-  "description": "Installe d’un coup le noyau et tous les packs de Studio Dev.",
+  "version": "0.2.1",
+  "description": "Installe d’un coup le noyau et les packs code, interface et marché.",
   "author": {
     "name": "RocmaDL",
     "url": "https://github.com/RocmaDL"

@@ -17,7 +17,8 @@ Une espace insécable manque ? `python3 outils/typographie.py --corriger`.
 - `plugins/dev/hooks/*.tsx` : l’affichage. Aucune protection ne doit en dépendre. Un évènement partagé s’écoute dans `register.tsx`, une seule fois.
 - `plugins/dev/hooks/methode.md` : lu à chaque séance. 1 200 tokens au plus avec les cartes ; un essai mesure sa longueur.
 - `plugins/dev-code`, `plugins/dev-interface` : les guides de métier. Un guide qui ne s’ouvre pas ne sert à rien : `methode.md` nomme les cinq principaux.
-- `plugins/dev-complet` : seulement des dépendances. Un nouveau pack s’y ajoute.
+- `plugins/dev-jeux`, `plugins/dev-atelier` : à la carte, hors de `dev-complet`, pour ne pas alourdir chaque démarrage. `plugins/dev-atelier/outils/python.mjs` tient la liste des paquets Python ; changer une version là réinstalle au prochain usage. Le film d’exemple sert d’essai : le monter en entier après toute retouche du kit.
+- `plugins/dev-complet` : seulement des dépendances. Un pack utile à presque tous les projets s’y ajoute.
 - `parite/parite.json` : ce que l’ancien environnement savait faire et où c’est passé.
 
 ## Règles

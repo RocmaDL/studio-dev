@@ -120,3 +120,9 @@ C’est une lecture, pas une mesure. La mesure sur dix situations est dans [comp
 | `dev:verifier` | superpowers | verification-before-completion | Tableau des preuves exigées avant toute affirmation de réussite repris dans dev_verifier/nouveau/SKILL.md et methode-toujours-chargee.md |  |
 | `agents/chercheur.md` | ecc | docs-lookup | Documentation à jour, à la bonne version, consignes trouvées en ligne ignorées | Context7 n’est pas branché d’office : la recherche passe par le code installé et le site officiel. Relu à la main |
 | `dev:apprendre` | superpowers | diagnosing-superpowers | Lecture du journal d’une séance ratée, un constat par ligne citée | Dossier de signalement aux auteurs de Superpowers, sans objet ici. Relu à la main |
+| `dev-atelier:colab` | personnel | colab | Pont, envoi, lancement, réception contrôlée, travail long, pannes connues ; marche aussi sous Windows | le compte et les mesures propres à l’ancien ordinateur |
+| `dev-atelier:musique-bruitages` | personnel | musique-bruitages | Même synthèse, mêmes styles sous d’autres noms, même mixage ; en plus, un bruitage seul pour un jeu |  |
+| `dev-atelier:pc-leger` | personnel | pc-leger | File des commandes lourdes et alerte mémoire et disque, réécrites pour les trois systèmes | sous Windows, la veille se règle à la main |
+| `dev-atelier:video-presentation` | personnel | video-presentation | Même kit, sans dépendance à Linux ; en plus, un moteur dessiné et un film d’exemple complet | `playwright-core` s’installe dans chaque film au lieu d’être livré |
+| `dev-atelier:voix-off` | personnel | voix-off | Répliques, calcul, réécoute, instant des mots, série sur Colab ; trois moteurs au lieu d’un | les enregistrements de voix ne sont pas publiés : origine non prouvée. Le moteur par défaut change, l’ancien interdisant l’usage commercial |
+| `dev-jeux:godot` | personnel | godot | Serveur MCP installé par projet ; en plus, un contrôle sans serveur |  |

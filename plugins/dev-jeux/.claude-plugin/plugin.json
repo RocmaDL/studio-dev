@@ -1,0 +1,24 @@
+{
+  "name": "dev-jeux",
+  "displayName": "Studio Dev : jeux",
+  "version": "0.1.0",
+  "description": "Imaginer, coder, régler et publier un jeu, avec Godot ou dans le navigateur.",
+  "author": {
+    "name": "RocmaDL",
+    "url": "https://github.com/RocmaDL"
+  },
+  "homepage": "https://github.com/RocmaDL/studio-dev",
+  "repository": "https://github.com/RocmaDL/studio-dev",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "jeu vidéo",
+    "Godot",
+    "Phaser",
+    "Steam",
+    "français"
+  ],
+  "dependencies": [
+    "dev"
+  ]
+}

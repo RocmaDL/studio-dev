@@ -1,0 +1,24 @@
+{
+  "name": "dev-atelier",
+  "displayName": "Studio Dev : atelier",
+  "version": "0.1.0",
+  "description": "Fabriquer des vidéos avec voix, musique et bruitages, et ménager l’ordinateur pendant les gros calculs.",
+  "author": {
+    "name": "RocmaDL",
+    "url": "https://github.com/RocmaDL"
+  },
+  "homepage": "https://github.com/RocmaDL/studio-dev",
+  "repository": "https://github.com/RocmaDL/studio-dev",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "vidéo",
+    "voix off",
+    "musique",
+    "bruitages",
+    "français"
+  ],
+  "dependencies": [
+    "dev"
+  ]
+}

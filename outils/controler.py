@@ -77,7 +77,7 @@ def controler_skills():
             erreur(chemin, f"trop long ({lignes} lignes)")
         controler_liens(chemin, corps)
         for script in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+)", corps):
-            if not (chemin.parent / script).is_file():
+            if not (chemin.parent / script).exists():
                 erreur(chemin, f"script cité mais absent : {script}")
         for script in (chemin.parent / "scripts").glob("*"):
             if script.is_file() and script.name not in corps:

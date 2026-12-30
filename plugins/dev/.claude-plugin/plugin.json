@@ -1,7 +1,7 @@
 {
   "name": "dev",
   "displayName": "Studio Dev",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Le noyau : un tech lead qui choisit et explique, une mémoire par projet, et des garde-fous contre les erreurs connues des agents de code.",
   "author": {
     "name": "RocmaDL",

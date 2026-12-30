@@ -2,7 +2,7 @@
 
 Un environnement [Claude Code](https://code.claude.com) pour créer des SaaS, des sites et des jeux quand on débute : Claude tient le rôle du développeur senior, choisit, explique en deux phrases et évite les erreurs connues des agents de code. Tout est en français.
 
-> **En construction.** Le noyau et les packs code, interface et marché sont écrits. Jeux et atelier arrivent ensuite. La [conception](docs/conception/2026-12-30-studio-dev.md) dit où va le projet.
+> **En construction.** Le noyau et les six packs sont écrits. Restent l’installeur et la visite guidée. La [conception](docs/conception/2026-12-30-studio-dev.md) dit où va le projet.
 
 ## Ce que fait le noyau
 
@@ -31,7 +31,14 @@ Puis dis : « Aide-moi à démarrer ».
 | [`dev-code`](plugins/dev-code/README.md) | déboguer, tester, sécuriser, bases de données, Git, mise en ligne |
 | [`dev-interface`](plugins/dev-interface/README.md) | concevoir, styler, animer, accessibilité, critique |
 | [`dev-marche`](plugins/dev-marche/README.md) | idées, étude de marché, prix, textes de vente, lancement |
-| [`dev-complet`](plugins/dev-complet/README.md) | tout, en une installation |
+| [`dev-complet`](plugins/dev-complet/README.md) | le noyau et les trois packs ci-dessus, en une installation |
+
+À la carte, parce qu’ils servent moins souvent :
+
+| Pack | Ce qu’il apporte |
+|---|---|
+| [`dev-jeux`](plugins/dev-jeux/README.md) | imaginer, coder, régler et publier un jeu, avec Godot ou dans le navigateur |
+| [`dev-atelier`](plugins/dev-atelier/README.md) | vidéos de présentation, voix off, musique et bruitages, gros calculs |
 
 ## Les garde-fous
 
@@ -49,7 +56,7 @@ Chacun se coupe dans les options du plugin. Ils rattrapent des étourderies ; i
 
 ## Tes données
 
-Rien ne part vers ce projet. La mémoire reste sur ton ordinateur : `~/.studio-dev/` pour toi, `.studio-dev/` dans chaque projet, ignoré par Git. Un seul contrôle va sur internet : il envoie le nom d’un paquet au registre public npm ou PyPI pour savoir s’il existe.
+Rien ne part vers ce projet. La mémoire reste sur ton ordinateur : `~/.studio-dev/` pour toi, `.studio-dev/` dans chaque projet, ignoré par Git. Un seul contrôle va sur internet : il envoie le nom d’un paquet au registre public npm ou PyPI pour savoir s’il existe. Le pack atelier télécharge ses outils et ses modèles au premier usage, et calcule sur ton ordinateur, sauf si tu choisis Colab.
 
 ## Licence
 
