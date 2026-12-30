@@ -12,12 +12,14 @@ export const LIGNES_INDEX = 60
 
 /** La racine du projet, ou rien : ni le dossier personnel, ni la racine du disque. */
 export function projetDe(dossier) {
-  const maison = path.resolve(os.homedir())
+  // Windows ne distingue pas les majuscules dans un chemin.
+  const plie = c => (process.platform === 'win32' ? c.toLowerCase() : c)
+  const maison = plie(path.resolve(os.homedir()))
   let ici = path.resolve(dossier || '.')
   let trouve
   for (;;) {
     const parent = path.dirname(ici)
-    if (ici === maison || parent === ici) return trouve
+    if (plie(ici) === maison || parent === ici) return trouve
     if (fs.existsSync(path.join(ici, '.studio-dev')) || fs.existsSync(path.join(ici, '.git'))) return ici
     if (!trouve && REPERES.some(r => fs.existsSync(path.join(ici, r)))) trouve = ici
     ici = parent

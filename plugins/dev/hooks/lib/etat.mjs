@@ -41,11 +41,11 @@ export function ecrire(fichier, texte) {
   fs.renameSync(provisoire, fichier)
 }
 
-/** Une seule écriture à la fois sur ce fichier. Un verrou de plus de 5 s est abandonné. */
+/** Une seule écriture à la fois sur ce fichier. Un verrou de plus de 2 s vient d’une panne : on le retire. */
 export function avecVerrou(fichier, faire) {
   const verrou = `${fichier}.verrou`
   fs.mkdirSync(path.dirname(fichier), { recursive: true })
-  for (let essai = 0; essai < 200; essai += 1) {
+  for (let essai = 0; essai < 300; essai += 1) {
     try {
       fs.mkdirSync(verrou)
       try {
@@ -56,7 +56,7 @@ export function avecVerrou(fichier, faire) {
     } catch (e) {
       if (e.code !== 'EEXIST' && e.code !== 'EPERM') throw e
       try {
-        if (Date.now() - fs.statSync(verrou).mtimeMs > 5000) fs.rmdirSync(verrou)
+        if (Date.now() - fs.statSync(verrou).mtimeMs > 2000) fs.rmdirSync(verrou)
       } catch {
         // Le verrou vient d’être rendu : on réessaie.
       }

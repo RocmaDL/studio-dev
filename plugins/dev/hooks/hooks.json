@@ -120,6 +120,21 @@
           }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/entree.mjs",
+              "compaction"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
     ]
   }
 }

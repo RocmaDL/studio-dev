@@ -12,7 +12,7 @@ function estControle(outil, entree) {
   return appels(entree.command ?? '', { estPowerShell: outil === 'PowerShell' }).some(({ nom, args }) => {
     if (LANCEURS.test(nom)) return true
     if (/^(npm|pnpm|yarn|bun|deno|cargo|go|dotnet|mvn|mvnw|gradle|gradlew|make|just|flutter|swift|composer|uv|poetry|claude)$/.test(nom)) return VERBES.test(args.join(' '))
-    if (/^(node|python3?|py|php|ruby)$/.test(nom)) return args.length > 0
+    if (/^(node|python3?|py|php|ruby)$/.test(nom)) return args.some(a => /^(--test|-c|-e|-m|--check|-l)$/.test(a) || /\.\w+$/.test(a))
     return nom === 'curl' && /localhost|127\.0\.0\.1/.test(args.join(' '))
   })
 }

@@ -18,9 +18,9 @@ export function remarques(chemin, texte) {
     if (/\b(using|with\s+check)\s*\(\s*true\s*\)/i.test(texte)) notes.push('Une politique vaut toujours « true » : elle ouvre la table à tous. Garde-la seulement si ces données sont publiques.')
     return notes
   }
-  if (/catch\s*(\([^)]*\))?\s*\{\s*(\/\/[^\n]*\s*)?\}|\.catch\(\s*\(\w*\)\s*=>\s*\{\s*\}\s*\)|except[^\n:]*:\s*\n?\s*pass\b/.test(texte))
+  if (/catch\s{0,9}(\([^)]{0,200}\))?\s{0,9}\{\s{0,200}\}|\.catch\(\s*\(\w*\)\s*=>\s*\{\s*\}\s*\)|except[^\n:]*:\s*\n?\s*pass\b/.test(texte))
     notes.push('Une erreur est avalée en silence. Traite-la, journalise-la ou laisse-la remonter ; si l’ignorer est voulu, dis pourquoi en commentaire.')
-  if (/\b(query|execute|raw|\$queryRawUnsafe)\s*\(\s*(`[^`]*\$\{|f["'][^"']*\{|["'][^"']*["']\s*\+)/.test(texte)) notes.push('Une valeur est collée dans une requête SQL : risque d’injection. Passe-la en paramètre.')
+  if (/\b(query|execute|raw|\$queryRawUnsafe)\s*\(\s*(`[^`]{0,2000}\$\{|f["'][^"']{0,2000}\{|["'][^"']{0,2000}["']\s{0,9}\+)/.test(texte)) notes.push('Une valeur est collée dans une requête SQL : risque d’injection. Passe-la en paramètre.')
   if (/dangerouslySetInnerHTML|\.innerHTML\s*=\s*(?!["'`][^$]*["'`]\s*;?\s*$)/m.test(texte)) notes.push('Du HTML brut est injecté dans la page. Vérifie qu’il ne vient jamais d’un utilisateur, ou nettoie-le.')
   if (/@ts-(ignore|nocheck)|eslint-disable(?!-next-line \S+ --)/.test(texte)) notes.push(`Un contrôle est coupé dans ${nomDe(c)}. Corrige la cause, ou écris la raison à côté.`)
   return notes

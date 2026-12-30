@@ -33,6 +33,7 @@ export function secretsDans(texte) {
     for (const lu of texte.matchAll(motif)) {
       const valeur = lu[1] ?? lu[0]
       if (nature !== 'clé privée' && (EXEMPLE.test(lu[0]) || new Set(valeur).size < 5)) continue
+      if (nature === 'clé OpenAI' && !(/\d/.test(valeur) && /[A-Z]/.test(valeur))) continue // « sk- » préfixe aussi des classes CSS.
       noter(nature, lu.index)
     }
   }

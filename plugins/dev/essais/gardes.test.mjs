@@ -18,6 +18,9 @@ test('demande avant une commande qui détruit', () => {
     'psql -c "DROP TABLE clients"', 'psql "$URL" -c "delete from clients"', 'echo "TRUNCATE ventes;" | psql', 'psql <<EOF\nDROP TABLE x;\nEOF',
     'npx prisma migrate reset', 'npx prisma db push --accept-data-loss', 'supabase db reset --linked', 'docker compose down -v', 'terraform destroy', 'gh repo delete moi/projet',
     'find . -name "*.ts" -delete', 'dropdb boutique',
+    'sudo -u postgres psql -c "DROP DATABASE x"', 'ls | xargs -I {} rm -rf {}', 'npm run db:reset', 'npm publish', 'vercel --prod', 'git push --mirror', 'truncate -s 0 app.db',
+    'powershell -Command "Remove-Item -Recurse src"', 'cmd /c rmdir /s /q src', 'rimraf.bat src', 'rm -rf /tmp/*',
+    'psql postgres://app@prod.exemple.fr/x -c "UPDATE clients SET a = 1 WHERE id = 2"', 'psql -h db.exemple.fr app < migration.sql',
   ]) assert.ok(destructrice(c), c)
 })
 
@@ -26,6 +29,8 @@ test('laisse passer le travail ordinaire', () => {
     'rm -rf node_modules', 'rm -rf ./dist .next', 'rm brouillon.txt', 'git commit -m "retire rm -rf et DROP TABLE"', 'echo "rm -rf /"',
     'git push', 'git push --force-with-lease', 'git reset HEAD fichier.ts', 'git checkout main', 'psql -c "DELETE FROM clients WHERE id = 3"', 'psql -c "select * from x"',
     'grep -r "DROP TABLE" .', 'cat > notes.md <<EOF\nrm -rf src\nDROP TABLE x\nEOF', 'npm run build', 'docker compose down', 'supabase db reset',
+    'rm -rf /tmp/essai/*', 'rd /s /q /f node_modules', 'npm publish --dry-run', 'npm run build:reset-cache', 'psql postgres://app@prod.exemple.fr/x -c "select 1"', 'psql postgres://localhost/x -c "insert into a values (1)"',
+    'gh pr create --title "drop table x" --body "rm -rf src"', 'git stash', 'git rm --cached .env', 'terraform plan -destroy',
   ]) assert.equal(destructrice(c), undefined, c)
 })
 
@@ -52,7 +57,7 @@ test('secrets : refuse les vrais, ignore les exemples', () => {
   ]) assert.equal(secretsDans(`const cle = "${s}"`).length, 1, s.slice(0, 8))
   for (const s of [
     colle('sk_', 'live_', 'xxxxxxxxxxxxxxxxxxxxxxxx'), colle('AKI', 'AIOSFODNN7', 'EXAMPLE'), 'postgres://postgres:postgres@localhost:5432/app', 'postgres://user:password@host/db',
-    'postgres://${USER}:${PASS}@db.io/x', jeton('anon'), colle('sk-', 'votre-cle-anthropic-ici'),
+    'postgres://${USER}:${PASS}@db.io/x', jeton('anon'), colle('sk-', 'votre-cle-anthropic-ici'), colle('sk-', 'skeleton-loader-animation-wide-2'),
   ]) assert.deepEqual(secretsDans(s), [], s.slice(0, 20))
   assert.ok(!JSON.stringify(secretsDans(colle('sk_', 'live_', '51Hq8ZtR2mXv9LkBw4NcYh'))).includes('51Hq8ZtR2mXv9'), 'la clé n’est jamais recopiée')
 })
@@ -96,6 +101,7 @@ test('paquets à installer', () => {
   assert.deepEqual(installations('pnpm add zod --filter web'), [{ registre: 'npm', nom: 'zod' }])
   assert.deepEqual(installations('npm ci; npm install; pip install -r requis.txt; npm i git+https://x.y/z'), [])
   assert.deepEqual(installations('npm i x --registry https://prive.io'), [])
+  assert.deepEqual(installations('npm i --registry https://registry.npmjs.org/ zod'), [{ registre: 'npm', nom: 'zod' }])
   assert.deepEqual(installations('uv add "fastapi[standard]"'), [{ registre: 'pypi', nom: 'fastapi' }])
 })
 
@@ -122,9 +128,24 @@ test('preuve avant de conclure', () => {
   assert.equal(manque(noter(e, 'mcp__Claude_Browser__computer', {}, true)), undefined)
   assert.match(manque(noter(e, 'Bash', { command: 'npx vitest run' }, false)), /échec/)
   assert.match(manque(noter(e, 'Bash', { command: 'echo npm test' }, true)), /aucun contrôle/)
+  assert.match(manque(noter(e, 'Bash', { command: 'node --version' }, true)), /aucun contrôle/)
+  assert.equal(manque(noter(e, 'Bash', { command: 'node src/a.mjs' }, true)), undefined)
   assert.match(manque(noter(noter(e, 'Bash', { command: 'npm test' }, true), 'Write', { file_path: 'b.py' }, true)), /aucun contrôle/)
   assert.match(manque(noter({}, 'Bash', { command: 'cat > src/a.py <<FIN\nx = 1\nFIN' }, true)), /aucun contrôle/)
   assert.equal(manque(noter({}, 'Bash', { command: 'ls > liste.txt; sort < a.py' }, true)), undefined)
   assert.equal(manque({ ...e, relances: 2 }), undefined)
   assert.equal(manque(nouvelleDemande(noter(e, 'Bash', { command: 'npm test' }, true))), undefined)
+})
+
+test('un très long texte ne ralentit rien', () => {
+  const debut = performance.now()
+  const n = 40_000
+  destructrice('x '.repeat(n))
+  destructrice(`echo "${'a '.repeat(n)}"`)
+  destructrice('cat <<A\n'.repeat(n))
+  secretsDans('eyJabc '.repeat(n))
+  secretsDans('postgres://a'.repeat(n))
+  remarques('a.ts', `${'catch ('.repeat(n)}${'query(`'.repeat(n)}`)
+  affaiblit('a.test.ts', 'test('.repeat(n), 'x')
+  assert.ok(performance.now() - debut < 3000, `${Math.round(performance.now() - debut)} ms`)
 })

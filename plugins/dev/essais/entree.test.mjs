@@ -119,6 +119,21 @@ test('deux séances en même temps ne perdent aucune notion', async () => {
   assert.equal(JSON.parse(fs.readFileSync(path.join(b.env.STUDIO_DEV_DOSSIER, 'notions.json'), 'utf8')).notions.length, 8)
 })
 
+test('un verrou laissé par une panne ne fait rien perdre', () => {
+  const b = banc()
+  fs.mkdirSync(path.join(b.env.STUDIO_DEV_DOSSIER, 'notions.json.verrou'), { recursive: true })
+  b.lancer('fin', { last_assistant_message: '> 💡 **Verrou** : un seul écrit à la fois.' })
+  assert.match(fs.readFileSync(path.join(b.env.STUDIO_DEV_DOSSIER, 'notions.json'), 'utf8'), /Verrou/)
+})
+
+test('avant une compaction, la demande et les fichiers sont gardés', () => {
+  const b = banc()
+  b.lancer('demande', { prompt: 'ajoute le panier' })
+  b.lancer('apres', { tool_name: 'Edit', tool_input: { file_path: path.join(b.projet, 'src/a.ts'), new_string: 'x' } })
+  b.lancer('compaction', {})
+  assert.match(b.lancer('memoire', {}).sortie.hookSpecificOutput.additionalContext, /ajoute le panier[\s\S]*src\/a\.ts/)
+})
+
 test('l’index est coupé à 60 lignes', () => {
   const b = banc()
   b.ecrire('.studio-dev/index.md', Array.from({ length: 90 }, (_, i) => `ligne ${i + 1}`).join('\n'))

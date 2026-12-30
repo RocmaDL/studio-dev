@@ -167,6 +167,11 @@ const ACTIONS = {
     }
     if (process.env.CLAUDE_CODE_ENTRYPOINT === 'cli' && reglage('notifications', true) && etat.debut && Date.now() - etat.debut > SEUIL_NOTIFICATION) notifier('Claude a fini', etat.demande ?? '')
   },
+  compaction(e) {
+    // Le résumé à venir peut perdre le fil : on garde la demande et les fichiers changés.
+    const projet = projetDe(e.cwd)
+    if (projet) noterReprise(projet, etatDe(e.session_id))
+  },
   attente(e) {
     if (process.env.CLAUDE_CODE_ENTRYPOINT === 'cli' && reglage('notifications', true)) notifier('Claude t’attend', e.message ?? '')
   },
