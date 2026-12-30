@@ -24,9 +24,22 @@
 | | `publier-un-jeu` | itch.io, Steam, page de magasin |
 
 ## Tâches
-- [ ] 1. Scripts de l’atelier rendus portables, avec leurs essais
-- [ ] 2. Guides de l’atelier, film d’exemple
-- [ ] 3. Pack jeux et son contrôle Godot
-- [ ] 4. Épreuves : une vidéo avec voix et musique, un petit jeu Godot fait par une séance neuve
-- [ ] 5. Parité, installation, contrôle GitHub, démarrage mesuré
-- [ ] 6. Relecture par un autre modèle, bilan
+- [x] 1. Scripts de l’atelier rendus portables, avec leurs essais
+- [x] 2. Guides de l’atelier, film d’exemple
+- [x] 3. Pack jeux et son contrôle Godot
+- [x] 4. Épreuves : une vidéo avec voix et musique, un petit jeu Godot fait par une séance neuve
+- [x] 5. Parité, installation, contrôle GitHub, démarrage mesuré
+- [x] 6. Relecture par un autre modèle, bilan
+
+## Bilan du 30/12/2026
+- Dix skills, deux packs. 47 essais passent sous Linux, avec un vrai contrôle Godot. Sous Windows et Mac, seuls les essais Node tourneront, au prochain envoi.
+- Démarrage : 859 tokens de plus avec les deux packs (35 437 puis 36 296, une mesure chacun). Rien pour qui ne les installe pas.
+- Installation dans une configuration vierge : les sept plugins sont actifs.
+- **Film d’exemple**, vingt secondes, de la capture au MP4 dans un environnement Python neuf : −14 LUFS, voix comprise à 99 % sous la musique par la transcription.
+- **Épreuve jeu**, séance neuve, Sonnet, une phrase : un facteur en roller, jouable, en 93 s et 0,29 $. La séance n’avait pas pu y jouer ; le contrôle envoie maintenant de vraies touches et lit l’état du jeu. Rejoué ainsi : déplacement, morsure, défaite et reprise marchent. La livraison d’un colis n’a pas été rejouée.
+- **Épreuve vidéo**, même méthode : premier essai arrêté par les autorisations et rangé dans un dossier temporaire. Le guide impose maintenant le dossier du projet, et `monter.mjs` accepte un film dessiné. Second essai avec des autorisations plus larges : MP4 de huit secondes avec voix et musique, en 155 s et 0,42 $.
+- Le garde-fou de suppression s’est déclenché dans cette séance, pour un `rm -rf voix`.
+- **Voix** : OmniVoice, moteur de l’ancien environnement, interdit l’usage commercial par son modèle. Kokoro le remplace par défaut ; Chatterbox reste pour une voix plus vivante.
+- Deux pannes trouvées en installant à neuf : faster-whisper et PyAV ne s’accordent plus, Chatterbox demande `setuptools<81`. Corrigées.
+- Relecture des dix guides par Gemini : onze remarques reprises.
+- Pas encore vu : la qualité des voix à l’oreille, le pont Colab et la voix sur carte graphique depuis leur adaptation, le kit vidéo et la voix sous Windows et Mac, OmniVoice par le nouveau script, les skills `jeu-web`, `regler-un-jeu` et `publier-un-jeu` en séance, le serveur MCP Godot installé par le guide.
