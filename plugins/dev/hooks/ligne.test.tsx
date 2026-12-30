@@ -10,14 +10,17 @@ const BAND = {
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 6, bodyColumns: 100, scroll: { offset: 0, bodyRows: 6 }, view: {} },
 } as const
 
-function project(tree: Record<string, FsEntry[]>) {
+function project(tree: Record<string, FsEntry[]>, estPrise = false) {
   return (on: On) => {
     on('session.cwd', () => ({ value: '/p' }))
     on('fs.list', (_, e) => ({ value: tree[e.path] ?? [] }))
     on('fs.read', () => {
       throw new Error('absent')
     })
-    on('command.register', () => ({ value: { command: 'x' } }))
+    on('command.register', () => {
+      if (estPrise) throw new Error('déjà prise')
+      return { value: { command: 'x' } }
+    })
     on('session.start', (_, e) => ({ cwd: e.cwd }))
     on('ui.open', () => ({ value: { isPlaced: true } }))
     on('clock.every', () => ({ value: undefined }))
@@ -85,10 +88,7 @@ test('suit la fonctionnalité la plus récente de docs/features', async ($, on) 
 })
 
 test('une commande déjà prise n’empêche pas le bandeau', async ($, on) => {
-  project({ '/p': [f('PRD.md')] })(on)
-  on('command.register', () => {
-    throw new Error('déjà prise')
-  })
+  project({ '/p': [f('PRD.md')] }, true)(on)
   await $.session.start({ cwd: '/p', surface: 'terminal', isInteractive: true })
   const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })
   expect((await ui.findAll({ type: 'Text' })).map(t => t.text)[1]).toContain('Projet · en cours')
