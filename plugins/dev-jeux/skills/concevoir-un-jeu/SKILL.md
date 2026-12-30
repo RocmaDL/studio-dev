@@ -26,7 +26,7 @@ Montre ton choix et sa raison en une phrase, puis avance.
 
 | Le jeu | Moteur | Pourquoi |
 |---|---|---|
-| Se partage par un lien, 2D, petite équipe d’un | web : `dev-jeux:jeu-web` | rien à installer pour le joueur, mise en ligne en minutes |
+| Se partage par un lien, 2D, fait seul | web : `dev-jeux:jeu-web` | rien à installer pour le joueur, mise en ligne en minutes |
 | Vendu sur ordinateur, 3D, beaucoup de contenu | Godot : `dev-jeux:godot` | éditeur, physique et export compris, gratuit, sans redevance |
 | Cartes, mots, puzzle sans animation lourde | une page web ordinaire | un moteur de jeu n’apporterait que du poids |
 

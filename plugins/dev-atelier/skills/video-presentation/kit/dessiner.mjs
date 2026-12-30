@@ -2,6 +2,7 @@
 //   node <kit>/dessiner.mjs scene.mjs                          → sortie/scene.mp4 (muet)
 //   node <kit>/dessiner.mjs scene.mjs --planche 24             → planches/scene.png : tout le film sur une image
 //   node <kit>/dessiner.mjs scene.mjs --instants 3.2,3.6       → deux instants choisis
+//   node <kit>/dessiner.mjs scene.mjs --reperes                → sortie/scene-reperes.json seulement
 //   node <kit>/dessiner.mjs scene.mjs --son sortie/scene-mix.wav
 // scene.mjs exporte : largeur, hauteur, fps, duree, image(t) qui rend le SVG entier, et reperes (facultatif, pour le mixage).
 // Le moteur (EASES, borne, lerp, ressort, bruit) s’importe de moteur.js : il ne touche à la page que pour animer du HTML.
@@ -24,7 +25,8 @@ try {
     for (const t of choisis) await ecrire(f, await pixels(t, combien ? 320 : 960).png().toBuffer());
     f.p.stdin.end(); await f.fin; console.log(`planches/${nom}.png`);
   } else {
-    if (s.reperes) writeFileSync(`sortie/${nom}-reperes.json`, JSON.stringify({ duree, tempo: s.tempo, voix: s.voix ?? [], reperes: s.reperes }, null, 1));
+    if (s.reperes || o.includes("--reperes")) writeFileSync(`sortie/${nom}-reperes.json`, JSON.stringify({ duree, tempo: s.tempo, voix: s.voix ?? [], reperes: s.reperes ?? [] }, null, 1));
+    if (o.includes("--reperes")) process.exit(0);
     const son = val("--son"), n = Math.round(duree * fps), t0 = Date.now();
     const f = ffmpeg(["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${largeur}x${hauteur}`, "-framerate", String(fps), "-i", "-", ...(son ? ["-i", son, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-shortest"] : []), "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", `sortie/${nom}.mp4`], { entree: true });
     for (let i = 0; i < n; i++) await ecrire(f, await pixels(i / fps).removeAlpha().raw().toBuffer());

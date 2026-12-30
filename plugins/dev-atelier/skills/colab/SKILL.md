@@ -40,7 +40,7 @@ Une cellule qui tourne bloque les suivantes. Au-delà d’une minute, lance en f
 
 ```python
 import subprocess
-subprocess.Popen("nohup bash /content/travail.sh > /content/journal.log 2>&1 &", shell=True)
+subprocess.Popen("bash /content/travail.sh > /content/journal.log 2>&1", shell=True, start_new_session=True)
 ```
 
 puis `lancer -c '!tail -5 /content/journal.log'`. Le script finit par une ligne nette en cas de succès et par une autre en cas d’échec : un journal muet ne prouve rien. Efface l’ancien résultat et l’ancien journal avant de relancer. Essaie sur **un** élément, puis tout.

@@ -15,6 +15,14 @@ node "${CLAUDE_SKILL_DIR}/scripts/verifier.mjs" . --capture .godot/vue.png --sec
 
 Le script importe, charge chaque script et chaque scène, joue quelques secondes et photographie l’écran. `GODOT_PATH` indique l’exécutable s’il n’est pas trouvé. `--scene res://niveau.tscn` vise une scène précise. Il exécute le code du projet : seulement sur un projet de confiance.
 
+**Joue avant de dire que c’est jouable.** Envoie de vraies touches et lis l’état avant et après chaque geste :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/verifier.mjs" . --touches "Right:1.5,:0.3,Space:0.1" --lire score,vies --capture .godot/vue.png
+```
+
+Prouve au moins un gain, un échec et une reprise. Si le hasard gêne, donne au jeu une graine fixe pour l’essai. Cela prouve que les règles marchent, pas que c’est amusant.
+
 **Regarde l’image.** « Aucune erreur » veut dire que ça tourne, pas que ça se voit : personnage hors champ, texte minuscule, écran noir. `--headless` ne dessine rien : il sert aux essais, jamais aux captures. Capture depuis la vraie caméra du joueur.
 
 ## Écrire du GDScript

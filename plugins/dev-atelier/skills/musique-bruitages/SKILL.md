@@ -42,7 +42,7 @@ node "$P" son "$S/mixage.py" vif --reperes sortie/film-reperes.json --voix voix 
 | `vif` | 100, ré majeur | électro-pop nerveuse |
 | `pose` | 96, fa majeur | posée, piano électrique et cordes |
 
-Pour un autre style, copie `scripts/musique.py` et ses voisins (`synthe.py` fait les sons, `fx.py` les bruitages) dans le projet, puis change tonique, tempo, accords et motifs d’un `Style(...)`. Deux films d’une même série gagnent à ne pas avoir la même musique.
+Pour un autre style, copie `$S/musique.py` et ses voisins (`synthe.py` fait les sons, `fx.py` les bruitages) dans le projet, puis change tonique, tempo, accords et motifs d’un `Style(...)`. Deux films d’une même série gagnent à ne pas avoir la même musique.
 
 ## Doser
 

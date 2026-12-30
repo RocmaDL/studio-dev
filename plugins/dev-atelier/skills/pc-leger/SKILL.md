@@ -22,7 +22,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/garde.mjs"                # en arrière-plan :
   ```
 - **Léger** (types, lint, un fichier d’essai, lecture) : directement. Trois secondes de travail dans la file peuvent attendre dix minutes.
 - **Un seul serveur de développement** pour tous, sur un port convenu.
-- **Plus de dix minutes** : `--eveil` avant la commande empêche la veille sous Linux et Mac. Sous Windows, dis-lui de régler la veille.
+- **Plus de dix minutes** : `lourd.mjs --eveil <commande>` empêche la veille sous Linux et Mac. Sous Windows, dis-lui de régler la veille.
 - **Carte graphique ou longue série** : `dev-atelier:colab`.
 
 `lourd.mjs` et `garde.mjs` lisent la mémoire par `machine.mjs`. Code 75 : disque presque plein, ou attente trop longue. La commande n’a pas été lancée.
@@ -33,7 +33,7 @@ Rejoue-le seul, au calme, avant de toucher au code.
 
 | Seul, il… | Alors |
 |---|---|
-| passe | la charge est en cause : allonge le délai de l’essai, jamais celui du vrai programme |
+| passe | la charge est en cause : relance la suite par `lourd.mjs`, puis allonge le délai de l’essai s’il le faut, jamais celui du vrai programme |
 | échoue | vrai défaut, ou essai dépassé par un changement voulu : lis la règle avant de choisir lequel corriger |
 
 ## Libérer de la place

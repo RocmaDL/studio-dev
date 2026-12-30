@@ -7,7 +7,7 @@ description: À utiliser pour réaliser une vidéo de présentation, une démo a
 
 Tu livres un MP4 fini, avec voix et musique. Chaque image se calcule à partir du temps, est photographiée, puis assemblée par ffmpeg : le film se corrige comme du code et ressort identique.
 
-Il faut ffmpeg, Node, et Chrome ou Edge. `${CLAUDE_SKILL_DIR}/exemple/LISEZMOI.md` présente un film complet de vingt secondes : relis `film.js` et `tournage.mjs` avant d’écrire.
+Il faut ffmpeg, Node, et Chrome ou Edge. `${CLAUDE_SKILL_DIR}/exemple/LISEZMOI.md` présente un film complet de vingt secondes : relis, dans ce même dossier, `film.js` et `tournage.mjs` avant d’écrire.
 
 ## Ce qui fait un bon film
 
@@ -22,11 +22,11 @@ Il faut ffmpeg, Node, et Chrome ou Edge. `${CLAUDE_SKILL_DIR}/exemple/LISEZMOI.m
 | Le film | Moteur |
 |---|---|
 | Vrais écrans d’une application | page web photographiée par Chrome, environ 1,4 Go de mémoire |
-| Dessins courts en série : règles d’un jeu, tutoriels | `kit/dessiner.mjs` : images SVG sans navigateur, bien plus rapide. Modèle : `exemple/dessin.mjs` |
+| Dessins courts en série : règles d’un jeu, tutoriels | `kit/dessiner.mjs` : images SVG sans navigateur, bien plus rapide. Modèle : `exemple/dessin.mjs` ; même option `--planche 12` pour le regarder |
 
 ## Étapes
 
-Travaille dans un dossier du projet, hors de git tant que rien n’est fini.
+Travaille dans `docs/video/<film>/` du projet, jamais dans un dossier temporaire où le film se perdrait. Hors de git tant que rien n’est fini.
 
 ```bash
 KIT="${CLAUDE_SKILL_DIR}/kit"
@@ -57,18 +57,18 @@ npm install playwright-core        # ou sharp, pour un film dessiné
    node "$KIT/serveur.mjs" . 5300                         # aperçu jouable dans le navigateur
    ```
    Cherche l’écran vide en début de scène, les débordements, les chevauchements. Montre la planche à la personne.
-6. **Monte** : repères, bande son et images, puis assemblage. Le second mot est le style musical, `vif` ou `pose`.
+6. **Monte** : repères, bande son et images, puis assemblage, pour `film.html` comme pour un film dessiné `film.mjs`. Le second mot est le style musical, `vif` ou `pose`.
    ```bash
    node "$KIT/monter.mjs" film vif                        # sortie/film.mp4
    ```
    `OUVRIERS=2` va plus vite avec deux navigateurs : regarde la mémoire avant (`dev-atelier:pc-leger`).
-7. **Vérifie le MP4 fini** : durée, niveau sonore, planche tirée du fichier (`ffmpeg -i sortie/film.mp4 -vf "fps=1/3,scale=480:-1,tile=4x3" -frames:v 1 controle.png`), voix claire sous la musique.
+7. **Vérifie le MP4 fini** : durée, niveau sonore, planche tirée du fichier (`ffmpeg -i sortie/film.mp4 -vf "fps=1/3,scale=480:-1,tile=4x3" -frames:v 1 controle.png`), voix nette malgré la musique.
 8. **Range** le film et ses sources dans le projet. Un MP4 lourd n’a pas sa place dans git.
 
 ## Pièges
 
 - La police de l’iPhone n’existe ni sous Linux ni sous Windows : l’écran sort dans une autre police. Dis-le.
-- Prises en mouvement réduit : les dessins qui n’apparaissent qu’en s’animant manquent. Passe `calme: false`.
+- Prises en mouvement réduit : les dessins qui n’apparaissent qu’en s’animant manquent. Passe `calme: false` à `vue()`.
 - Deux tracés SVG d’orientation contraire dans un même `path` se percent : sépare-les.
 - Dates fausses dans une démo : décale l’horloge du serveur avec `exemple/horloge.mjs`.
 - Les captures et les tronçons pèsent vite des centaines de mégaoctets : regarde le disque.

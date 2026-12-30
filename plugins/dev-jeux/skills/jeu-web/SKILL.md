@@ -36,7 +36,7 @@ function image(maintenant: number) {
 requestAnimationFrame(image)
 ```
 
-Phaser et ses physiques ont leur propre boucle : là, multiplie par `delta`. Sépare **les règles** (sans rien du navigateur, donc faciles à tester) et **le dessin**. Un hasard à graine rend une partie rejouable à l’identique : précieux pour corriger un défaut.
+Phaser a sa propre boucle : un déplacement fait à la main se multiplie par `delta / 1000` (`delta` est en millisecondes), une vitesse donnée par `setVelocity` ne se multiplie pas. Sépare **les règles** (sans rien du navigateur, donc faciles à tester) et **le dessin**. Un hasard à graine rend une partie rejouable à l’identique : précieux pour corriger un défaut.
 
 ## Ne pas oublier
 

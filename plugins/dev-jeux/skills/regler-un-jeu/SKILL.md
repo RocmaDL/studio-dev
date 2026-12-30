@@ -22,7 +22,7 @@ description: À utiliser quand un jeu paraît mou, injuste, trop dur, trop facil
 
 - **Tolérance de bord** : sauter encore 0,1 s après avoir quitté le sol. **Appui anticipé** : un saut demandé 0,1 s avant de toucher le sol compte.
 - **Saut** : descente plus rapide que la montée (gravité × 1,5 à 2), et saut plus court si la touche est relâchée tôt.
-- **Impact** : 0,05 à 0,1 s d’arrêt, éclat, son, léger recul. Une secousse d’écran courte, réglable et coupable.
+- **Impact** : 0,05 à 0,1 s d’arrêt, éclat, son, léger recul. Une secousse d’écran courte, que le joueur peut désactiver.
 - **Collision** : un peu plus petite que le dessin pour le joueur, un peu plus grande pour ce qu’il ramasse.
 - **Annonce** : un danger se voit ou s’entend avant de frapper, une demi-seconde au début.
 - **Recommencer** : moins de deux secondes entre l’échec et la reprise.
@@ -35,7 +35,7 @@ Présente une idée sans danger, puis avec, puis mêlée à une autre. Alterne t
 
 ## Faire essayer
 
-Cinq personnes qui ne connaissent pas le jeu montrent presque tout. Prépare pour elle :
+Cinq personnes qui ne connaissent pas le jeu montrent presque tout. Prépare, pour la personne qui fera passer l’essai :
 
 1. **Une version qui se lance seule**, et la durée : dix minutes.
 2. **Une consigne** : « Joue en disant ce que tu penses. » Puis se taire, même si le joueur se trompe.

@@ -48,7 +48,7 @@ Le script réécoute chaque réplique, la compare au texte et écrit `voix/mots.
 
 ## En série, sur une carte graphique
 
-Dix répliques ou plus avec `chatterbox` : ouvre une machine avec `dev-atelier:colab`, envoie `scripts/voix_gpu.py`, `scripts/accord.py`, `repliques.json` et, si besoin, `reference.wav` et `reference.txt` dans `/content`, installe `chatterbox-tts "setuptools<81" faster-whisper soundfile`, puis lance `scripts/lancer_gpu.py`. Il fait six versions par réplique, les réécoute et garde la meilleure. Cherche `VOIX_PRETE` dans `/content/voix.log`, puis rapporte `/content/voix.zip`. Les textes partent alors chez Google : dis-le.
+Dix répliques ou plus avec `chatterbox` : ouvre une machine avec `dev-atelier:colab`, envoie `$S/voix_gpu.py`, `$S/accord.py`, `repliques.json` et, si besoin, `reference.wav` et `reference.txt` dans `/content`, installe `chatterbox-tts "setuptools<81" faster-whisper soundfile`, puis lance `$S/lancer_gpu.py`. Il fait six versions par réplique, les réécoute et garde la meilleure. Cherche `VOIX_PRETE` dans `/content/voix.log`, puis rapporte `/content/voix.zip`. Les textes partent alors chez Google : dis-le.
 
 ## Règles
 

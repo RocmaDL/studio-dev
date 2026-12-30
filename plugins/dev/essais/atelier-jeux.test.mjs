@@ -78,3 +78,24 @@ test('godot : les vraies erreurs sortent une fois, le bruit de la machine se tai
   assert.deepEqual(fichiers(d, '.gd').sort(), ['res://a.gd', 'res://monde/d.gd'])
   assert.equal(node([VERIFIER, neuf()]).status, 2)
 })
+
+test('godot : une suite de touches se lit, une suite mal écrite est refusée', async () => {
+  const { gestes } = await importer(VERIFIER)
+  assert.deepEqual(gestes('Right+Up:1.5,:0.3'), [{ touches: ['Right', 'Up'], duree: 1.5 }, { touches: [], duree: 0.3 }])
+  for (const faux of ['', 'Right', 'Right:0', 'Right:-1', 'Right:1,,Up:1']) assert.equal(gestes(faux), null, faux)
+})
+
+test('godot : contrôle réel, si Godot est là', t => {
+  const d = neuf(), godot = ['godot', 'godot4', process.env.GODOT_PATH].filter(Boolean).some(g => /^4\./.test(spawnSync(g, ['--version'], { encoding: 'utf8' }).stdout ?? ''))
+  if (!godot) return t.skip('Godot absent')
+  fs.writeFileSync(path.join(d, 'project.godot'), 'config_version=5\n\n[application]\n\nrun/main_scene="res://jeu.tscn"\n')
+  fs.writeFileSync(path.join(d, 'jeu.tscn'), '[gd_scene load_steps=2 format=3]\n\n[ext_resource type="Script" path="res://jeu.gd" id="1"]\n\n[node name="Jeu" type="Node2D"]\nscript = ExtResource("1")\n')
+  fs.writeFileSync(path.join(d, 'jeu.gd'), 'extends Node2D\n\nvar pas: int = 0\n\nfunc _unhandled_key_input(e: InputEvent) -> void:\n\tif e.is_pressed() and (e as InputEventKey).keycode == KEY_RIGHT:\n\t\tpas += 1\n')
+  const bon = node([VERIFIER, d, '--touches', 'Right:0.1,:0.1,Right:0.1', '--lire', 'pas'])
+  assert.equal(bon.status, 0, bon.stdout + bon.stderr)
+  assert.deepEqual([...bon.stdout.matchAll(/pas=(\d)/g)].map(m => m[1]), ['0', '1', '1', '2'])
+  fs.writeFileSync(path.join(d, 'casse.gd'), 'extends Node\nyield(self, "x")\n')
+  const casse = node([VERIFIER, d, '--sans-jouer'])
+  assert.equal(casse.status, 1)
+  assert.match(casse.stdout, /casse\.gd ne se charge pas/)
+})
