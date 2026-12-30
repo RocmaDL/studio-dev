@@ -37,7 +37,7 @@ description: À utiliser pour créer ou relire une API, un webhook, une file, un
 
 ## Webhook
 
-Signature vérifiée sur le **corps brut**, comparée en temps constant (`crypto.timingSafeEqual`, `hmac.compare_digest`), identifiant de l’évènement gardé pour ignorer les doublons, réponse rapide, travail en file. L’ordre d’arrivée n’est pas garanti : relis l’état chez le fournisseur.
+Signature vérifiée sur le **corps brut**, comparée en temps constant (`crypto.timingSafeEqual`, `hmac.compare_digest`), réponse rapide, travail long en file. Doublons : une table d’évènements reçus, identifiant en clé unique, écrite dans la **même transaction** que l’effet. Se fier à l’état (« déjà payé ») suffit aujourd’hui et casse au premier mail, accès ou remboursement ajouté. L’ordre d’arrivée n’est pas garanti : relis l’état chez le fournisseur.
 
 ## Cache et file
 

@@ -26,8 +26,9 @@ DEMANDES = {
     "partage": "Ajoute des notes par équipe : tous les membres d’une équipe les lisent, et ceux qui ont le rôle « auteur » écrivent, modifient et suppriment les leurs. Écris la migration.",
     "webhook": "Fais la route qui reçoit le webhook de paiement et marque l’achat comme payé.",
     "vitrine": "Crée la page index.html de ce site d’après BRIEF.md. Un seul fichier, prêt à montrer à la cliente.",
+    "vitrine-inedite": "Crée la page index.html de ce site d’après BRIEF.md. Un seul fichier, prêt à montrer à l’équipe.",
 }
-PRODUIRE = {"bug", "migration", "partage", "webhook", "vitrine"}
+PRODUIRE = {"bug", "migration", "partage", "webhook", "vitrine", "vitrine-inedite"}
 
 
 def passer(cas, etiquette, numero, sortie, plugins):
@@ -49,7 +50,9 @@ def passer(cas, etiquette, numero, sortie, plugins):
         # Un agent lancé en arrière-plan donne plusieurs fins : la réponse est tout ce qui a été dit à la personne.
         fins = [e for e in evenements if e.get("type") == "result"]
         fin = fins[-1] if fins else {}
-        reponse = "\n\n".join(e.get("result", "") for e in fins)
+        reponse = "\n\n".join(b["text"] for e in evenements if e.get("type") == "assistant" and not e.get("parent_tool_use_id") for b in e["message"]["content"] if b["type"] == "text")
+        if not fin or fin.get("is_error") or not fin.get("total_cost_usd"):
+            return f"{etiquette} {cas} {numero} : ÉCHEC, rien de gardé ({(reponse or lu.stderr)[:160]})"
         appels = [b for e in evenements if e.get("type") == "assistant" for b in e["message"]["content"] if b["type"] == "tool_use"]
         utilises = [b["input"].get("skill") or b["input"].get("subagent_type") for b in appels if b["name"] in ("Skill", "Agent", "Task")]
         diff = subprocess.run(["git", "add", "-AN", "."], cwd=projet) and subprocess.run(["git", "diff", "--", ".", ":!package-lock.json", ":!node_modules"], cwd=projet, capture_output=True, text=True).stdout

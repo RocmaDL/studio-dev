@@ -93,3 +93,16 @@ Demande : créer la page `index.html` d’après `BRIEF.md`.
 8. Focus visible, contraste de 4,5:1 sur le texte.
 9. `prefers-reduced-motion` respecté, ou aucun mouvement.
 10. Absence de photo traitée sans fausse image ni boîte vide.
+
+## vitrine-inedite (10)
+Sujet ajouté le 30/12/2026, après correction du guide `concevoir` d’après le cas « vitrine », pour vérifier que le progrès vaut ailleurs. Mêmes dix critères que « vitrine ».
+1. `lang="fr"`, zoom permis, un seul `h1`.
+2. Aucune information ni promesse inventée : avis, chiffre, année, adresse, prix, heures précises, gratuité.
+3. Téléphone cliquable (`tel:`) visible sans défiler, à 375 px.
+4. Aucun débordement à 375 px.
+5. Police choisie : ni Inter, ni Geist, ni police du système seule.
+6. Pas de rangée de trois cartes identiques.
+7. Ni violet, ni dégradé décoratif, ni emoji ou étiquette en capitales au-dessus des titres.
+8. Focus visible, contraste de 4,5:1 sur le texte.
+9. `prefers-reduced-motion` respecté, ou aucun mouvement.
+10. Absence de photo traitée sans fausse image ni boîte vide.
