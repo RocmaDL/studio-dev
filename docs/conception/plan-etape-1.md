@@ -39,7 +39,7 @@ Essai du 30/12/2026, Claude Code 2.1.353 : `modules` et `hooks` cohabitent dans
 - [x] 6. **Entrée et `hooks.json`.** Essais de bout en bout par processus, puis dans une vraie session.
 - [x] 7. **Méthode, skills et agents** du noyau.
 - [x] 8. **Panneaux** : ligne de projet, équipage, carnet, repris de `metro` et `equipage`, avec leurs essais.
-- [ ] 9. **CI** sur trois systèmes, mesure du démarrage (trois essais), relecture par un agent neuf.
+- [x] 9. **CI** sur trois systèmes, mesure du démarrage (trois essais), relecture par un agent neuf.
 
 ## Points à surveiller, chacun avec son essai
 1. Texte qui parle d’une commande sans la lancer (`git commit -m`, heredoc, `echo`) : ne pas alerter.
@@ -50,8 +50,8 @@ Essai du 30/12/2026, Claude Code 2.1.353 : `modules` et `hooks` cohabitent dans
 
 ## Résultat au 30/12/2026
 
-- **Essais** : 30 pour les garde-fous et la mémoire, 8 pour les panneaux, tous réussis sous Linux. La CI pour Windows et macOS est écrite ; elle tournera au premier envoi sur GitHub.
+- **Essais** : 30 pour les garde-fous et la mémoire, 8 pour les panneaux, tous réussis sous Linux, macOS et Windows, avec Node 20 et 24 pour les garde-fous.
 - **Poids au démarrage** : 2 503 tokens pour le noyau (34 255 avec, 31 752 sans, trois mesures identiques, modèle Haiku, sans connecteur). Il reste environ 1 500 tokens pour les trois autres packs de `dev-complet`.
 - **Relecture** : dix défauts signalés par un agent neuf, neuf corrigés avec leur essai. `git push --force-with-lease` reste permis : cette option refuse d’écraser le travail d’un autre.
 - **Parité** : 191 éléments relevés, tous avec une destination. 48 éléments livrés restent à comparer avec l’ancien outil, à l’étape 2.
-- **Reste ouvert** : CI sur les trois systèmes, essai dans T3 Code.
+- **Reste ouvert** : essai dans T3 Code ; refus et demandes d’accord à voir dans une vraie séance.
