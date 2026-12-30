@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+node_modules/
+.studio-dev/
+graphify-out/
+**/.claude-plugin/types/
