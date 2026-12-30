@@ -22,9 +22,20 @@
 Deux scripts sans dépendance : `dossier.mjs` (page imprimable, et liste des chiffres sans source) et `point-mort.mjs`.
 
 ## Tâches
-- [ ] 1. Règles relevées sur les sites officiels, avec leur date
-- [ ] 2. Scripts et leurs essais
-- [ ] 3. Skills, agent, manifestes, README
-- [ ] 4. Dossier complet sur une idée fictive, fait par une séance neuve
-- [ ] 5. Relecture des sources du dossier, corrections du pack
-- [ ] 6. Contrôles, démarrage mesuré, bilan
+- [x] 1. Règles relevées sur les sites officiels, avec leur date
+- [x] 2. Scripts et leurs essais
+- [x] 3. Skills, agent, manifestes, README
+- [x] 4. Dossier complet sur une idée fictive, fait par une séance neuve
+- [x] 5. Relecture des sources du dossier, corrections du pack
+- [x] 6. Contrôles, démarrage mesuré, bilan
+
+## Bilan du 30/12/2026
+- Cinq skills, un agent, deux scripts. 38 essais passent sous Linux.
+- Démarrage : 500 tokens de plus (35 042 puis 35 542, une mesure chacun).
+- **Épreuve : un outil de suivi de matériel pour clubs d’escalade, idée inventée, une phrase dictée, séance neuve, Sonnet.**
+  - Premier essai raté : bonnes recherches, mais une page écrite à la main hors du projet, sans contrôle des sources ni jury. Le guide annonce maintenant les quatre livrables en tête et écarte la mise en ligne.
+  - Second essai : douze parties, contrôle des sources passé, avis du jury repris, verdict « on teste d’abord ». Coût affiché : 4,35 $.
+  - Relecture à la main : les 40 liens répondent, et les chiffres décisifs relus à leur page sont exacts. Une erreur : l’offre d’un concurrent faite pour les clubs (100 € par an) a été manquée, et le dossier citait ses offres pour indépendants. Le guide demande maintenant de lire en entier la page de tarifs des deux concurrents les plus proches.
+- Le contrôle automatique vérifie qu’un chiffre **a** une source, pas que la source **dit** ce chiffre. Cette vérification reste à faire à la main.
+- Pas encore vu : cette dernière consigne en séance, les skills `idees`, `convaincre` et `lancer` seuls, un jeu ou une mission à la place d’un SaaS.
+- Règles de droit relevées sur les sites officiels ; restent marquées « à vérifier » : montants de 2027, mention de TVA de 2027, appels vers des professionnels.

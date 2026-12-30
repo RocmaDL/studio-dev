@@ -15,7 +15,7 @@ Gabarit de chaque partie :
 ```
 
 ## `00-synthese.md` *
-S’écrit en dernier et tient sur une page : la décision, le verdict, trois constats avec leur preuve, le plus gros risque, le premier test, la date du dossier.
+S’écrit en dernier et tient sur une page (300 mots) : la décision, le verdict, trois constats avec leur preuve, le plus gros risque, le premier test, la date du dossier.
 
 ## `01-clients.md` *
 Le problème, vu par ceux qui le vivent : quelques mots exacts trouvés en ligne, avec leur lien. Deux clients types au plus, chacun tiré de ces preuves : situation, ce qui l’agace, ce qu’il utilise, ce qui le ferait changer, ce qui le retiendrait, où on le trouve. Pas de prénom ni d’âge inventés pour faire vrai. Dis lequel servir d’abord.

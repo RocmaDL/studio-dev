@@ -34,7 +34,7 @@ test('contrôle : repère les chiffres sans source, laisse les autres', () => {
   const r = lancer('etudier/scripts/dossier.mjs', mauvais, '--controler')
   assert.equal(r.status, 1)
   assert.equal(r.stdout.match(/chiffre sans source/g).length, 3)
-  const bon = dossier({ '01-a.md': partie('Prix de 12 € ([page](https://exemple.fr), 30/12/2026).\n\nEnviron 40 € (hypothèse).\n\nEn 2026, 3 clients sur 10. Le 30/12/2026.') })
+  const bon = dossier({ '01-a.md': partie('Prix de 12 € ([page](https://exemple.fr), 30/12/2026).\n\nEnviron 40 € (hypothèse).\n\nEn 2026, 3 clients sur 10. Le 30/12/2026.\n\n| Prix (calcul) | Ventes |\n|---|---|\n| 19 € | 26 220 € |') })
   const s = lancer('etudier/scripts/dossier.mjs', bon, '--controler')
   assert.equal(s.status, 0, s.stdout)
   assert.match(lancer('etudier/scripts/dossier.mjs', dossier({ '01-a.md': '# Vide' }), '--controler').stdout, /En clair[\s\S]*Ce que ça change/)
@@ -52,6 +52,14 @@ test('page : tableaux, carte et liens rendus, code hostile neutralisé', () => {
   assert.match(page, /<td><strong>x<\/strong><\/td><td><a href="https:\/\/exemple\.fr\/\?a=1&amp;b=2">lien<\/a>/)
   assert.match(page, /<svg[\s\S]*class="nous"/)
   assert.doesNotMatch(page, /<script|href="javascript|Brouillon|\u0001/)
+})
+
+test('page : sous-listes et typographie', () => {
+  const d = dossier({ '01-a.md': "# L'offre\n\n- un\n  - deux\n    suite\n- trois\n\nC'est quoi ? `l'x`\n" })
+  lancer('etudier/scripts/dossier.mjs', d)
+  const page = fs.readFileSync(path.join(d, 'dossier.html'), 'utf8')
+  assert.match(page, /<ul><li>un<ul><li>deux suite<\/li><\/ul><\/li><li>trois<\/li><\/ul>/)
+  assert.match(page, /C’est quoi\u00a0\? <code>l'x<\/code>/)
 })
 
 test('page : dossier absent, message clair', () => {

@@ -4,6 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+const PUCE = /^(\s*)([-*]|\d+\.)\s+/
 const args = process.argv.slice(2)
 const controle = args.includes('--controler')
 const dossier = args.find(a => !a.startsWith('--')) ?? 'docs/marche'
@@ -27,11 +28,16 @@ function controler() {
     if (!/\*\*En clair/i.test(texte)) points.push(`${nom} : « En clair » manque`)
     if (!/\*\*Ce que ça change pour toi/i.test(texte)) points.push(`${nom} : « Ce que ça change pour toi » manque`)
     let code = false
-    texte.split('\n').forEach((ligne, i) => {
+    let tableJustifiee = false
+    const lignes = texte.split('\n')
+    lignes.forEach((ligne, i) => {
       if (/^\s*```/.test(ligne)) { code = !code; return }
       if (code || /^#/.test(ligne)) return
+      // Un tableau annonce une fois pour toutes, dans son en-tête, qu'il s'agit d'un calcul ou d'hypothèses.
+      if (!/^\s*\|/.test(ligne)) tableJustifiee = false
+      else if (/^\s*\|?[\s:|-]+$/.test(lignes[i + 1] ?? '')) tableJustifiee = /calcul|hypoth[eè]se|estim/i.test(ligne)
       const lu = ligne.match(CHIFFRE)
-      if (lu && !JUSTIFIE.test(ligne)) points.push(`${nom}:${i + 1} : chiffre sans source ni mention « hypothèse » ou « calcul » → ${lu[0].trim()}`)
+      if (lu && !tableJustifiee && !JUSTIFIE.test(ligne)) points.push(`${nom}:${i + 1} : chiffre sans source ni mention « hypothèse » ou « calcul » → ${lu[0].trim()}`)
     })
   }
   console.log(points.length ? points.join('\n') : 'Chaque chiffre a une source ou une mention, chaque partie a son début et sa fin.')
@@ -53,6 +59,8 @@ function enLigne(t) {
     /^(https?:|mailto:|#|\.{0,2}\/|[\w-]+\.(md|html)$)/i.test(cible) ? garder(`<a href="${echapper(cible)}">`) + texte + garder('</a>') : tout)
   t = t.replace(/https?:\/\/[^\s<>)|]+[^\s<>)|.,;:]/g, u => garder(`<a href="${echapper(u)}">${echapper(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48))}</a>`))
   t = echapper(t)
+    .replace(/(\p{L})'(?=[\p{L}«])/gu, '$1’')
+    .replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>')
   while (/\u0001\d+\u0001/.test(t)) t = t.replace(/\u0001(\d+)\u0001/g, (_, i) => gardes[i])
@@ -86,6 +94,21 @@ function carte(lignes) {
 <text x="40" y="26">↑ ${echapper(axe.y[1])}</text><text x="48" y="392">${echapper(axe.y[0])}</text>${corps}</svg></figure>`
 }
 
+// Une liste, et ses sous-listes d'après le décalage.
+function liste(bloc) {
+  const base = bloc[0].match(PUCE)[1].length
+  const balise = /\d/.test(bloc[0].match(PUCE)[2]) ? 'ol' : 'ul'
+  let sortie = ''
+  for (let i = 0; i < bloc.length;) {
+    let texte = bloc[i++].replace(PUCE, '').replace(/^\[[ x]\]\s+/i, '')
+    while (i < bloc.length && !PUCE.test(bloc[i])) texte += ' ' + bloc[i++].trim()
+    const enfants = []
+    while (i < bloc.length && (!PUCE.test(bloc[i]) || bloc[i].match(PUCE)[1].length > base)) enfants.push(bloc[i++])
+    sortie += `<li>${enLigne(texte)}${enfants.length ? liste(enfants) : ''}</li>`
+  }
+  return `<${balise}>${sortie}</${balise}>`
+}
+
 function html(texte) {
   const l = texte.split('\n')
   const sortie = []
@@ -110,15 +133,10 @@ function html(texte) {
       sortie.push(`<div class="tableau"><table><thead><tr>${tete.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rangs.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`)
       continue
     }
-    const puce = l[i].match(/^\s*([-*]|\d+\.)\s+/)
-    if (puce) {
-      const balise = /\d/.test(puce[1]) ? 'ol' : 'ul'
-      const items = []
-      for (; i < l.length && l[i].trim() && (/^\s*([-*]|\d+\.)\s+/.test(l[i]) || /^\s{2,}\S/.test(l[i])); i++) {
-        if (/^\s*([-*]|\d+\.)\s+/.test(l[i])) items.push(l[i].replace(/^\s*([-*]|\d+\.)\s+(\[[ x]\]\s+)?/i, ''))
-        else items[items.length - 1] += ' ' + l[i].trim()
-      }
-      sortie.push(`<${balise}>${items.map(t => `<li>${enLigne(t)}</li>`).join('')}</${balise}>`)
+    if (PUCE.test(l[i])) {
+      const bloc = []
+      while (i < l.length && l[i].trim() && (PUCE.test(l[i]) || /^\s{2,}\S/.test(l[i]))) bloc.push(l[i++])
+      sortie.push(liste(bloc))
       continue
     }
     if (/^\s*>/.test(l[i])) {
@@ -170,7 +188,7 @@ code,pre{font:.85em/1.5 ui-monospace,Consolas,monospace}pre{white-space:pre-wrap
 .autre{fill:var(--gris)}.nous{fill:var(--accent)}.nom-nous{font-weight:700;fill:var(--accent)}
 @media(max-width:60rem){.page{display:block;padding:1.5rem 1.1rem}nav{position:static;margin-bottom:3rem}h2{font-size:1.7rem}}
 @media print{@page{margin:18mm 16mm}body{font-size:10.5pt}.page{display:block;padding:0;max-width:none}nav{display:none}
-section+section{break-before:page;margin:0;padding:0;border:0}.carte,tr,.suite{break-inside:avoid}h2,h3,h4{break-after:avoid}
+section+section{margin-top:12mm;padding-top:6mm}section:nth-of-type(2){break-before:page;margin:0;padding:0;border:0}.suite{break-before:avoid}.carte,tr,.suite{break-inside:avoid}h2,h3,h4{break-after:avoid}
 .tableau{overflow:visible}td,th{min-width:0}.suite{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head><body><div class="page"><nav aria-label="Sommaire"><ol>${sommaire}</ol></nav><main>
 ${corps}

@@ -27,7 +27,7 @@ const absents = CONNUS.filter(n => v[n] === undefined && n !== 'revenu' && n !==
 const ventes = (somme, marge) => Math.ceil(Number((somme / marge).toFixed(6)))
 
 console.log('Par mois, prix hors taxes\n')
-console.log('| Prix | Reste par client | Pour couvrir les coûts | Pour garder ' + euro(lire('revenu')) + ' | Ventes par an | À retrouver chaque mois |')
+console.log('| Prix (calcul) | Reste par client | Pour couvrir les coûts | Pour garder ' + euro(lire('revenu')) + ' | Ventes par an | À retrouver chaque mois |')
 console.log('|---|---|---|---|---|---|')
 let impossible = false
 for (const [nom, facteur] of [['bas', 0.8], ['choisi', 1], ['haut', 1.2]]) {
