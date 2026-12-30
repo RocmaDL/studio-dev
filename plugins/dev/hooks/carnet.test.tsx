@@ -1,5 +1,8 @@
 import { expect, test } from 'claude-code/testing'
 
+/** Sous Windows, le moteur rend « /p/docs » en « D:\\p\\docs » : on compare sans disque ni barre inversée. */
+const neutre = (chemin: string) => chemin.replace(/^[A-Za-z]:/, '').replaceAll('\\', '/')
+
 const PANNEAU = {
   plugin: 'dev',
   component: 'Pane',
@@ -22,7 +25,7 @@ for (const [nom, fichiers, attendu] of [
     on('env.get', (_, e) => ({ value: e.name === 'HOME' ? '/moi' : undefined }))
     on('ui.open', () => ({ value: { isPlaced: true } }))
     on('fs.read', (_, e) => {
-      const lu = fichiers[e.path]
+      const lu = fichiers[neutre(e.path)]
       if (lu === undefined) throw new Error('absent')
       return { value: lu }
     })

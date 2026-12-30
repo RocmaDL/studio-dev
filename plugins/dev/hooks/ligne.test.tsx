@@ -1,6 +1,9 @@
 import { expect, test } from 'claude-code/testing'
 import type { FsEntry, On } from 'claude-code'
 
+/** Sous Windows, le moteur rend « /p/docs » en « D:\\p\\docs » : on compare sans disque ni barre inversée. */
+const neutre = (chemin: string) => chemin.replace(/^[A-Za-z]:/, '').replaceAll('\\', '/')
+
 const f = (name: string, kind: FsEntry['kind'] = 'file'): FsEntry => ({ name, kind, size: 1, mtimeMs: 0, isLink: false })
 
 const BAND = {
@@ -13,7 +16,7 @@ const BAND = {
 function project(tree: Record<string, FsEntry[]>, estPrise = false) {
   return (on: On) => {
     on('session.cwd', () => ({ value: '/p' }))
-    on('fs.list', (_, e) => ({ value: tree[e.path] ?? [] }))
+    on('fs.list', (_, e) => ({ value: tree[neutre(e.path)] ?? [] }))
     on('fs.read', () => {
       throw new Error('absent')
     })

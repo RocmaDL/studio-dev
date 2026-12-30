@@ -1,3 +1,4 @@
+import path from 'node:path'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { commitDans, destructrice, installations } from '../hooks/lib/commandes.mjs'
@@ -42,8 +43,8 @@ test('PowerShell et chemins Windows', () => {
 })
 
 test('repère un commit et son dossier', () => {
-  assert.deepEqual(commitDans('cd app && git add . && git commit -m x', '/p'), { dossier: '/p/app', ajouteAvant: true })
-  assert.deepEqual(commitDans('git -C "/x y" commit -am ok', '/p'), { dossier: '/x y', ajouteAvant: true })
+  assert.deepEqual(commitDans('cd app && git add . && git commit -m x', '/p'), { dossier: path.resolve('/p/app'), ajouteAvant: true })
+  assert.deepEqual(commitDans('git -C "/x y" commit -am ok', '/p'), { dossier: path.resolve('/x y'), ajouteAvant: true })
   assert.deepEqual(commitDans('git commit -m ok', '/p'), { dossier: '/p', ajouteAvant: false })
   assert.equal(commitDans('echo "git commit"', '/p'), undefined)
   assert.equal(commitDans('git log --grep commit', '/p'), undefined)

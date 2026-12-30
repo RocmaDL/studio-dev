@@ -20,3 +20,9 @@ Node 20 ou plus dans le PATH. Git et Graphify servent s’ils sont là.
 ## Réglages
 
 Dans les options du plugin : la quantité de cartes (`discret`, `normal`, `bavard`, `aucun`) et un interrupteur par garde-fou et par panneau.
+
+## Installer
+
+```
+/plugin install dev --marketplace RocmaDL/studio-dev
+```
