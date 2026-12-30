@@ -6,6 +6,7 @@ import type { Register } from 'claude-code'
 import { carnet, demarrerCarnet } from './carnet'
 import { demarrerEquipage, equipage, suivreTaches } from './equipage'
 import { demarrerLigne, ligne, suivreLigne } from './ligne'
+import { demarrerVisite, visiteGuidee } from './visite'
 
 const CHANGE_DES_FICHIERS = /^(Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell)$/
 
@@ -17,6 +18,8 @@ export const register: Register = (on, options) => {
     if (aLigne) await demarrerLigne($)
     await demarrerEquipage($, options.equipage !== false)
     await demarrerCarnet($)
+    // En dernier : à la première séance, la visite passe devant l’équipage.
+    await demarrerVisite($)
     return suite
   })
 
@@ -35,4 +38,5 @@ export const register: Register = (on, options) => {
   if (aLigne) ligne(on, options)
   equipage(on, options)
   carnet(on, options)
+  visiteGuidee(on, options)
 }

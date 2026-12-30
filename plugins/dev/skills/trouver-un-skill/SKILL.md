@@ -10,9 +10,10 @@ Trois issues : elle existe et elle est sûre, un service se branche, ou on fabr
 ## Chercher dans cet ordre
 
 1. Les skills et outils déjà présents.
-2. L’annuaire officiel des plugins et celui des connecteurs.
-3. L’éditeur du logiciel concerné.
-4. GitHub, puis le reste du web.
+2. Le [catalogue du studio](catalogue.md) : cherche dedans par mot, sans tout lire.
+3. L’annuaire officiel des plugins et celui des connecteurs.
+4. L’éditeur du logiciel concerné.
+5. GitHub, puis le reste du web.
 
 ## Contrôler avant d’installer
 

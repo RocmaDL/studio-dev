@@ -2,8 +2,6 @@
 
 Un environnement [Claude Code](https://code.claude.com) pour créer des SaaS, des sites et des jeux quand on débute : Claude tient le rôle du développeur senior, choisit, explique en deux phrases et évite les erreurs connues des agents de code. Tout est en français.
 
-> **En construction.** Le noyau et les six packs sont écrits. Restent l’installeur et la visite guidée. La [conception](docs/conception/2026-12-30-studio-dev.md) dit où va le projet.
-
 ## Ce que fait le noyau
 
 - **Il avance sans interrogatoire.** Tu dis ton idée comme elle vient, Claude complète, choisit la technique et montre son choix.
@@ -15,13 +13,27 @@ Un environnement [Claude Code](https://code.claude.com) pour créer des SaaS, de
 
 ## Installer
 
-Il faut Claude Code et [Node](https://nodejs.org) 20 ou plus. Dans Claude Code :
+Il faut [Claude Code](https://code.claude.com/docs/fr/setup), [Git](https://git-scm.com/downloads) et [Node](https://nodejs.org) 20 ou plus.
 
-```
-/plugin install dev-complet --marketplace RocmaDL/studio-dev
+Mac et Linux :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RocmaDL/studio-dev/main/installer.sh | bash
 ```
 
-Puis dis : « Aide-moi à démarrer ».
+Windows, dans PowerShell :
+
+```powershell
+irm https://raw.githubusercontent.com/RocmaDL/studio-dev/main/installer.ps1 | iex
+```
+
+Puis ouvre Claude Code dans un dossier de projet et dis : « Aide-moi à démarrer ». Une visite en six étapes s’ouvre la première fois. Autres façons de faire, packs à la carte, retrait : [guide d’installation](guides/installer.md).
+
+## Pour commencer
+
+- [Tes premières demandes](guides/premieres-demandes.md) : des phrases à dire telles quelles.
+- [Garder la main](guides/securite.md) : ce que le studio surveille, et ce qui dépend de toi.
+- [Le catalogue](CATALOGUE.md) : les extensions d’autres auteurs qui valent le détour.
 
 ## Les packs
 
@@ -60,4 +72,4 @@ Rien ne part vers ce projet. La mémoire reste sur ton ordinateur : `~/.studio-
 
 ## Licence
 
-[MIT](LICENSE). Les travaux dont ce projet s’inspire sont cités dans [CREDITS.md](CREDITS.md). Pour l’entretien : [MAINTENIR.md](MAINTENIR.md).
+[MIT](LICENSE). Les travaux dont ce projet s’inspire sont cités dans [CREDITS.md](CREDITS.md). Pour l’entretien : [MAINTENIR.md](MAINTENIR.md). Les choix de départ : [conception](docs/conception/2026-12-30-studio-dev.md).

@@ -1,0 +1,380 @@
+{
+ "note": "Source unique du catalogue. Après une modification : python3 outils/catalogue.py. Niveaux : officiel (publié par l’éditeur du service, ou présent dans l’annuaire d’Anthropic), repere (existence, licence et activité relevées ; à lire avant d’installer).",
+ "sujets": {
+  "code": "Écrire et comprendre le code",
+  "donnees": "Bases de données",
+  "ligne": "Mettre en ligne et surveiller",
+  "argent": "Paiements et mails",
+  "interface": "Interface et navigateur",
+  "jeux": "Jeux et mobile",
+  "claude": "Autour de Claude"
+ },
+ "fiches": [
+  {
+   "nom": "typescript-lsp",
+   "depot": "anthropics/claude-plugins-official",
+   "sujet": "code",
+   "niveau": "officiel",
+   "quoi": "Montre à Claude les vraies erreurs de types et les définitions en TypeScript et JavaScript, sans tout relire.",
+   "installer": "typescript-lsp@claude-plugins-official",
+   "besoin": "`npm install -g typescript-language-server typescript`"
+  },
+  {
+   "nom": "pyright-lsp",
+   "depot": "anthropics/claude-plugins-official",
+   "sujet": "code",
+   "niveau": "officiel",
+   "quoi": "La même chose pour Python.",
+   "installer": "pyright-lsp@claude-plugins-official",
+   "besoin": "`npm install -g pyright`"
+  },
+  {
+   "nom": "clangd-lsp",
+   "depot": "anthropics/claude-plugins-official",
+   "sujet": "code",
+   "niveau": "officiel",
+   "quoi": "La même chose pour C et C++.",
+   "installer": "clangd-lsp@claude-plugins-official",
+   "besoin": "clangd, fourni par LLVM"
+  },
+  {
+   "nom": "context7",
+   "depot": "upstash/context7",
+   "sujet": "code",
+   "niveau": "officiel",
+   "quoi": "Va chercher la documentation à jour d’une bibliothèque, à la bonne version.",
+   "installer": "context7@claude-plugins-official",
+   "attention": "Les questions partent vers le service Context7 : n’y mets rien de confidentiel."
+  },
+  {
+   "nom": "github",
+   "depot": "github/github-mcp-server",
+   "sujet": "code",
+   "niveau": "officiel",
+   "quoi": "Issues, relectures et recherche de code sur GitHub.",
+   "installer": "github@claude-plugins-official",
+   "compte": "GitHub",
+   "attention": "Demande un jeton : le limiter aux dépôts utiles. La commande `gh` suffit souvent et ne pèse rien au démarrage."
+  },
+  {
+   "nom": "security-guidance",
+   "depot": "anthropics/claude-plugins-official",
+   "sujet": "code",
+   "niveau": "officiel",
+   "quoi": "Relit chaque modification pour y chercher des failles.",
+   "installer": "security-guidance@claude-plugins-official",
+   "attention": "Recoupe en partie les garde-fous du studio et consomme des tokens à chaque relecture."
+  },
+  {
+   "nom": "supabase",
+   "depot": "supabase-community/supabase-plugin",
+   "sujet": "donnees",
+   "niveau": "officiel",
+   "quoi": "Tables, migrations, comptes et fichiers d’un projet Supabase.",
+   "installer": "supabase@claude-plugins-official",
+   "compte": "Supabase",
+   "attention": "Le brancher sur un projet d’essai, jamais sur la base des vrais clients."
+  },
+  {
+   "nom": "neon",
+   "depot": "neondatabase/agent-skills",
+   "sujet": "donnees",
+   "niveau": "officiel",
+   "quoi": "Bases Postgres Neon, avec une copie de la base par branche.",
+   "installer": "neon@claude-plugins-official",
+   "compte": "Neon",
+   "attention": "Travailler sur une branche de la base, pas sur la principale."
+  },
+  {
+   "nom": "prisma",
+   "depot": "prisma/claude-plugin",
+   "sujet": "donnees",
+   "niveau": "officiel",
+   "quoi": "Schéma et migrations avec Prisma.",
+   "installer": "prisma@claude-plugins-official",
+   "attention": "Aucune licence indiquée dans son dépôt."
+  },
+  {
+   "nom": "mongodb",
+   "depot": "mongodb/agent-skills",
+   "sujet": "donnees",
+   "niveau": "officiel",
+   "quoi": "Explorer et modéliser une base MongoDB.",
+   "installer": "mongodb@claude-plugins-official",
+   "attention": "Lui donner un compte en lecture seule."
+  },
+  {
+   "nom": "dbhub",
+   "depot": "bytebase/dbhub",
+   "sujet": "donnees",
+   "niveau": "repere",
+   "quoi": "Un seul serveur léger pour interroger Postgres, MySQL, SQLite et d’autres bases.",
+   "installer": "serveur MCP, à brancher par projet",
+   "attention": "Lui donner un compte en lecture seule."
+  },
+  {
+   "nom": "vercel",
+   "depot": "vercel/vercel-plugin",
+   "sujet": "ligne",
+   "niveau": "officiel",
+   "quoi": "Déployer sur Vercel, lire les journaux, régler un domaine.",
+   "installer": "vercel@claude-plugins-official",
+   "compte": "Vercel"
+  },
+  {
+   "nom": "cloudflare",
+   "depot": "cloudflare/skills",
+   "sujet": "ligne",
+   "niveau": "officiel",
+   "quoi": "Workers, bases D1, stockage R2 et outil Wrangler.",
+   "installer": "cloudflare@claude-plugins-official",
+   "compte": "Cloudflare"
+  },
+  {
+   "nom": "netlify-skills",
+   "depot": "netlify/context-and-tools",
+   "sujet": "ligne",
+   "niveau": "officiel",
+   "quoi": "Sites, fonctions et formulaires sur Netlify.",
+   "installer": "netlify-skills@claude-plugins-official",
+   "compte": "Netlify"
+  },
+  {
+   "nom": "railway",
+   "depot": "railwayapp/railway-skills",
+   "sujet": "ligne",
+   "niveau": "officiel",
+   "quoi": "Serveur et base de données chez Railway.",
+   "installer": "railway@claude-plugins-official",
+   "compte": "Railway"
+  },
+  {
+   "nom": "sentry",
+   "depot": "getsentry/plugin-claude",
+   "sujet": "ligne",
+   "niveau": "officiel",
+   "quoi": "Lit les erreurs que rencontrent les vrais utilisateurs et aide à les corriger.",
+   "installer": "sentry@claude-plugins-official",
+   "compte": "Sentry"
+  },
+  {
+   "nom": "posthog",
+   "depot": "PostHog/ai-plugin",
+   "sujet": "ligne",
+   "niveau": "officiel",
+   "quoi": "Mesure d’usage, tests A/B et mises en service progressives.",
+   "installer": "posthog@claude-plugins-official",
+   "compte": "PostHog",
+   "attention": "Dès qu’il suit des visiteurs, le site peut devoir demander leur consentement."
+  },
+  {
+   "nom": "stripe",
+   "depot": "stripe/ai",
+   "sujet": "argent",
+   "niveau": "officiel",
+   "quoi": "Paiements, abonnements et cartes d’essai, d’après les consignes de Stripe.",
+   "installer": "stripe@claude-plugins-official",
+   "compte": "Stripe",
+   "attention": "Rester en mode test ; le passage aux vrais paiements se fait à la main. Il ajoute ses propres hooks."
+  },
+  {
+   "nom": "resend",
+   "depot": "resend/resend-skills",
+   "sujet": "argent",
+   "niveau": "officiel",
+   "quoi": "Envoyer les mails d’une application : bienvenue, facture, mot de passe oublié.",
+   "installer": "resend@claude-plugins-official",
+   "compte": "Resend"
+  },
+  {
+   "nom": "playwright",
+   "depot": "microsoft/playwright-mcp",
+   "sujet": "interface",
+   "niveau": "officiel",
+   "quoi": "Pilote un navigateur pour essayer une page comme le ferait quelqu’un.",
+   "installer": "playwright@claude-plugins-official"
+  },
+  {
+   "nom": "chrome-devtools-mcp",
+   "depot": "ChromeDevTools/chrome-devtools-mcp",
+   "sujet": "interface",
+   "niveau": "officiel",
+   "quoi": "Vitesse, réseau et erreurs d’une page, dans Chrome.",
+   "installer": "chrome-devtools-mcp@claude-plugins-official",
+   "besoin": "Chrome",
+   "attention": "Plus de trente outils ajoutés : l’activer seulement quand on s’en sert."
+  },
+  {
+   "nom": "figma",
+   "depot": "figma/mcp-server-guide",
+   "sujet": "interface",
+   "niveau": "officiel",
+   "quoi": "Passer d’une maquette Figma au code, et l’inverse.",
+   "installer": "figma@claude-plugins-official",
+   "compte": "Figma",
+   "attention": "Aucune licence indiquée dans son dépôt."
+  },
+  {
+   "nom": "impeccable",
+   "depot": "pbakaus/impeccable",
+   "sujet": "interface",
+   "niveau": "repere",
+   "quoi": "Vocabulaire et critiques pour pousser une interface plus loin que `dev-interface`.",
+   "installer": "dossier de skill",
+   "attention": "Long à charger."
+  },
+  {
+   "nom": "taste-skill",
+   "depot": "Leonxlnx/taste-skill",
+   "sujet": "interface",
+   "niveau": "repere",
+   "quoi": "Direction artistique très poussée pour sites d’entreprise, avec contrôle dans le navigateur.",
+   "installer": "dossier de skill",
+   "attention": "Impose un style marqué : le réserver aux pages vitrines."
+  },
+  {
+   "nom": "shadcn",
+   "depot": "shadcn-ui/ui",
+   "sujet": "interface",
+   "niveau": "repere",
+   "quoi": "Composants accessibles à copier dans son projet React.",
+   "installer": "programme : `npx shadcn@latest init`"
+  },
+  {
+   "nom": "expo",
+   "depot": "expo/skills",
+   "sujet": "jeux",
+   "niveau": "officiel",
+   "quoi": "Applications iPhone et Android avec React Native.",
+   "installer": "expo@claude-plugins-official",
+   "besoin": "Node"
+  },
+  {
+   "nom": "unity",
+   "depot": "Unity-Technologies/unity-agent-plugin",
+   "sujet": "jeux",
+   "niveau": "officiel",
+   "quoi": "Créer des jeux avec Unity.",
+   "installer": "unity@claude-plugins-official",
+   "besoin": "Unity"
+  },
+  {
+   "nom": "godot-mcp-runtime",
+   "depot": "Erodenn/godot-mcp-runtime",
+   "sujet": "jeux",
+   "niveau": "repere",
+   "quoi": "Pilote l’éditeur Godot : scènes, partie lancée, captures.",
+   "installer": "serveur MCP ; suivre le guide du skill `godot` du pack `dev-jeux`",
+   "besoin": "Godot 4.5 ou plus",
+   "attention": "Beaucoup d’outils : le brancher par projet de jeu."
+  },
+  {
+   "nom": "graphify",
+   "depot": "Graphify-Labs/graphify",
+   "sujet": "claude",
+   "niveau": "repere",
+   "quoi": "Carte d’un gros projet, pour répondre sans tout relire.",
+   "installer": "programme ; le skill `cerveau` du studio l’installe et s’en sert"
+  },
+  {
+   "nom": "antigravity",
+   "depot": "yuting0624/antigravity-for-claude-code",
+   "sujet": "claude",
+   "niveau": "repere",
+   "quoi": "Confie des tâches délimitées à Gemini, pour économiser les tokens de Claude.",
+   "installer": "plugin `antigravity`, marketplace `yuting0624/antigravity-for-claude-code`",
+   "compte": "Google",
+   "besoin": "Antigravity CLI",
+   "attention": "Le code envoyé part chez Google."
+  },
+  {
+   "nom": "banana-claude",
+   "depot": "AgriciDaniel/banana-claude",
+   "sujet": "claude",
+   "niveau": "repere",
+   "quoi": "Créer des images avec Gemini.",
+   "installer": "plugin, marketplace `AgriciDaniel/banana-claude`",
+   "besoin": "Python 3.11 et une clé d’API Gemini",
+   "attention": "La clé est facturée à part d’un abonnement Google."
+  },
+  {
+   "nom": "agent-desktop",
+   "depot": "vercel-labs/agent-desktop",
+   "sujet": "claude",
+   "niveau": "repere",
+   "quoi": "Fait cliquer et taper Claude dans les logiciels de l’ordinateur.",
+   "installer": "programme et dossier de skill",
+   "attention": "Il agit pour de vrai dans tes logiciels : le surveiller."
+  },
+  {
+   "nom": "rea",
+   "depot": "morluto/rea",
+   "sujet": "claude",
+   "niveau": "repere",
+   "quoi": "Étudie un programme sans son code source.",
+   "installer": "programme et dossier de skill",
+   "attention": "Seulement sur un logiciel que tu as le droit d’étudier."
+  },
+  {
+   "nom": "huggingface-skills",
+   "depot": "huggingface/skills",
+   "sujet": "claude",
+   "niveau": "officiel",
+   "quoi": "Trouver, essayer et adapter des modèles d’IA ouverts.",
+   "installer": "huggingface-skills@claude-plugins-official",
+   "compte": "Hugging Face"
+  },
+  {
+   "nom": "plugin-dev",
+   "depot": "anthropics/claude-plugins-official",
+   "sujet": "claude",
+   "niveau": "officiel",
+   "quoi": "Fabriquer ses propres plugins pour Claude Code.",
+   "installer": "plugin-dev@claude-plugins-official"
+  },
+  {
+   "nom": "mcp-server-dev",
+   "depot": "anthropics/claude-plugins-official",
+   "sujet": "claude",
+   "niveau": "officiel",
+   "quoi": "Fabriquer un serveur MCP.",
+   "installer": "mcp-server-dev@claude-plugins-official"
+  },
+  {
+   "nom": "superpowers",
+   "depot": "obra/superpowers",
+   "sujet": "claude",
+   "niveau": "repere",
+   "quoi": "Méthode de travail complète pour agents de code, en anglais.",
+   "installer": "superpowers@claude-plugins-official",
+   "attention": "Fait double emploi avec le studio : choisir l’un ou l’autre."
+  },
+  {
+   "nom": "ecc",
+   "depot": "affaan-m/ECC",
+   "sujet": "claude",
+   "niveau": "repere",
+   "quoi": "Très grande collection de skills et d’agents, en anglais.",
+   "installer": "plugin `ecc`, marketplace `affaan-m/ECC`",
+   "attention": "Pèse lourd au démarrage et recoupe le studio : n’en prendre que des morceaux."
+  }
+ ],
+ "ecartes": [
+  {
+   "depot": "semgrep/mcp",
+   "pourquoi": "archivé ; le plugin `semgrep` de l’annuaire officiel le remplace"
+  },
+  {
+   "depot": "PostHog/mcp",
+   "pourquoi": "archivé ; prendre `posthog`"
+  },
+  {
+   "depot": "prisma/mcp",
+   "pourquoi": "archivé ; prendre `prisma`"
+  },
+  {
+   "depot": "docker/mcp-gateway",
+   "pourquoi": "archivé"
+  }
+ ]
+}

@@ -39,6 +39,9 @@ export type Carte = { nom: string; texte: string; date: string; vues: number }
 
 export type Carnet = { notions: Carte[]; choix: Carte[] }
 
+/** L’étape montrée ; égale au nombre d’étapes quand la visite est finie. */
+export type Visite = { etape: number }
+
 declare module 'claude-code' {
   interface PluginState {
     dev: {
@@ -47,6 +50,7 @@ declare module 'claude-code' {
       snapshot: Shaped<Snapshot>
       tasks: Shaped<Task[]>
       carnet: Shaped<Carnet>
+      visite: Shaped<Visite>
     }
   }
 }

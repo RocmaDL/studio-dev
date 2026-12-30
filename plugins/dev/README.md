@@ -4,14 +4,14 @@ Claude devient le développeur senior de quelqu’un qui débute : il choisit l
 
 ## Utiliser
 
-Parle normalement ; les skills se déclenchent seuls. Pour la première fois : « Aide-moi à démarrer ». Quatre commandes existent dans l’application : `/carnet`, `/equipage`, `/etapes` et `/etape`.
+Parle normalement ; les skills se déclenchent seuls. Pour la première fois : « Aide-moi à démarrer ». Cinq commandes existent dans l’application : `/visite`, `/carnet`, `/equipage`, `/etapes` et `/etape`.
 
 ## Ce qu’il contient
 
 - **Skills** : démarrer, cadrer, planifier, réaliser, vérifier, projet, recherche, cerveau, apprendre, carnet, alléger, trouver un skill, créer un skill.
 - **Agents** : un relecteur au regard neuf, un chercheur qui ne rend que la conclusion.
 - **Garde-fous et mémoire** : des hooks écrits en Node, sans dépendance, pour Windows, macOS et Linux.
-- **Panneaux** : ligne de projet, équipage, carnet. Sans eux, tout le reste marche.
+- **Panneaux** : visite guidée, ligne de projet, équipage, carnet. Sans eux, tout le reste marche.
 
 ## Besoins
 

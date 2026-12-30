@@ -1,6 +1,6 @@
 {
  "releve": "2026-12-30",
- "livrees": 4,
+ "livrees": 5,
  "prives": 2,
  "sources": [
   {
@@ -11,104 +11,119 @@
      "type": "skill",
      "nom": "antigravity",
      "ko": 36,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "migrate-to-antigravity",
      "ko": 8,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "agent",
      "nom": "antigravity-delegate",
      "ko": 6,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "cancel",
      "ko": 1,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "cloud-run-debug",
      "ko": 4,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "delegate",
      "ko": 4,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "media",
      "ko": 3,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "migrate",
      "ko": 2,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "research",
      "ko": 2,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "result",
      "ko": 1,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "review",
      "ko": 1,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "setup",
      "ko": 1,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "status",
      "ko": 1,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "hook",
      "nom": "SessionStart",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "hook",
      "nom": "UserPromptSubmit",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     }
    ]
   },
@@ -119,8 +134,9 @@
     {
      "type": "plugin",
      "nom": "clangd-lsp",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     }
    ]
   },
@@ -848,8 +864,9 @@
     {
      "type": "mcp",
      "nom": "chrome-devtools",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     }
    ]
   },
@@ -913,42 +930,48 @@
      "type": "skill",
      "nom": "code",
      "ko": 2,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "image",
      "ko": 5,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "inspire",
      "ko": 2,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "retouche",
      "ko": 2,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "texture",
      "ko": 2,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "mod",
      "nom": "gemini",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     }
    ]
   },
@@ -1074,8 +1097,9 @@
      "type": "skill",
      "nom": "agent-desktop",
      "ko": 77,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
@@ -1089,8 +1113,9 @@
      "type": "skill",
      "nom": "design-taste-frontend",
      "ko": 35744,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
@@ -1104,8 +1129,9 @@
      "type": "skill",
      "nom": "impeccable",
      "ko": 17757,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
@@ -1127,8 +1153,9 @@
      "type": "skill",
      "nom": "reverse-engineer-anything",
      "ko": 73,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
@@ -1166,29 +1193,33 @@
      "type": "agent",
      "nom": "impeccable-asset-producer",
      "ko": 7,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "agent",
      "nom": "impeccable-documenter",
      "ko": 3,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "agent",
      "nom": "impeccable-finish-reviewer",
      "ko": 15,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "agent",
      "nom": "impeccable-manual-edit-applier",
      "ko": 7,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
@@ -1237,14 +1268,16 @@
     {
      "type": "mcp",
      "nom": "vercel",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "mcp",
      "nom": "github",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "mcp",
@@ -1263,128 +1296,147 @@
      "type": "skill",
      "nom": "connect-recommend",
      "ko": 163,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "connect-required-verification-information",
      "ko": 28,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "metronome",
      "ko": 13,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "stripe-apps",
      "ko": 85,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "stripe-best-practices",
      "ko": 68,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "stripe-directory",
      "ko": 8,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "stripe-docs",
      "ko": 1,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "stripe-pay",
      "ko": 4,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "stripe-projects",
      "ko": 7,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",
      "nom": "upgrade-stripe",
      "ko": 9,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "agent",
      "nom": "company-researcher",
      "ko": 8,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "explain-error",
      "ko": 1,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "commande",
      "nom": "test-cards",
      "ko": 1,
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "hook",
      "nom": "SessionStart",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "hook",
      "nom": "PostToolUse",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "hook",
      "nom": "PostToolUseFailure",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "hook",
      "nom": "PostToolBatch",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "hook",
      "nom": "UserPromptSubmit",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     },
     {
      "type": "mcp",
      "nom": "stripe",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     }
    ]
   },
@@ -1528,8 +1580,9 @@
     {
      "type": "plugin",
      "nom": "typescript-lsp",
-     "vers": "catalogue",
-     "etape": 5
+     "vers": "skills/trouver-un-skill/catalogue.md",
+     "etape": 5,
+     "preuve": "parite/capacites.md"
     }
    ]
   }

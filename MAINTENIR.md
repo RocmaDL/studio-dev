@@ -4,6 +4,7 @@
 
 ```bash
 python3 outils/controler.py
+python3 outils/catalogue.py --verifier
 node --test plugins/dev/essais/*.test.mjs
 claude plugin test plugins/dev
 for p in plugins/*/; do claude plugin validate --strict $p; done
@@ -19,6 +20,8 @@ Une espace insécable manque ? `python3 outils/typographie.py --corriger`.
 - `plugins/dev-code`, `plugins/dev-interface` : les guides de métier. Un guide qui ne s’ouvre pas ne sert à rien : `methode.md` nomme les cinq principaux.
 - `plugins/dev-jeux`, `plugins/dev-atelier` : à la carte, hors de `dev-complet`, pour ne pas alourdir chaque démarrage. `plugins/dev-atelier/outils/python.mjs` tient la liste des paquets Python ; changer une version là réinstalle au prochain usage. Le film d’exemple sert d’essai : le monter en entier après toute retouche du kit.
 - `plugins/dev-complet` : seulement des dépendances. Un pack utile à presque tous les projets s’y ajoute.
+- `installer.sh`, `installer.ps1` : les mêmes étapes des deux côtés. La modification des réglages vit dans `demarrer/scripts/regler.mjs`, une seule fois. `STUDIO_DEV_SOURCE=.` les essaie depuis ce dossier. `installer.ps1` évite certains caractères, un essai le vérifie.
+- `catalogue/catalogue.json` : la source du catalogue ; `outils/catalogue.py` fabrique `CATALOGUE.md` et la version que lit Claude.
 - `parite/parite.json` : ce que l’ancien environnement savait faire et où c’est passé.
 
 ## Règles
@@ -28,6 +31,10 @@ Une espace insécable manque ? `python3 outils/typographie.py --corriger`.
 - Une panne laisse passer en le disant, sauf pour les secrets et les commandes destructrices, qui demandent.
 - Augmenter `version` dans `plugin.json` à chaque envoi : sans cela, personne ne reçoit la mise à jour.
 - Un chiffre ou un incident n’entre dans un texte qu’après lecture de sa page d’origine.
+
+## Chaque lundi
+
+Une action GitHub relève l’état des extensions du catalogue et visite les liens. Elle ne change rien : s’il y a une décision à prendre, elle échoue et GitHub prévient. `python3 outils/catalogue.py --actualiser` et `python3 outils/liens.py` font la même chose ici.
 
 ## Parité
 

@@ -1,0 +1,170 @@
+{
+ "date": "2026-12-30",
+ "depots": {
+  "AgriciDaniel/banana-claude": {
+   "etoiles": 1354,
+   "licence": "MIT",
+   "maj": "2026-12-25"
+  },
+  "ChromeDevTools/chrome-devtools-mcp": {
+   "etoiles": 65007,
+   "licence": "BSD-3-Clause",
+   "maj": "2026-12-30"
+  },
+  "Erodenn/godot-mcp-runtime": {
+   "etoiles": 129,
+   "licence": "MIT",
+   "maj": "2026-11-13"
+  },
+  "Graphify-Labs/graphify": {
+   "etoiles": 166984,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-29"
+  },
+  "Leonxlnx/taste-skill": {
+   "etoiles": 135321,
+   "licence": "MIT",
+   "maj": "2026-12-28"
+  },
+  "PostHog/ai-plugin": {
+   "etoiles": 109,
+   "licence": "MIT",
+   "maj": "2026-12-30"
+  },
+  "Unity-Technologies/unity-agent-plugin": {
+   "etoiles": 781,
+   "licence": null,
+   "maj": "2026-12-19"
+  },
+  "affaan-m/ECC": {
+   "etoiles": 332051,
+   "licence": "MIT",
+   "maj": "2026-12-30"
+  },
+  "anthropics/claude-plugins-official": {
+   "etoiles": 50957,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-25"
+  },
+  "bytebase/dbhub": {
+   "etoiles": 4225,
+   "licence": "MIT",
+   "maj": "2026-12-30"
+  },
+  "cloudflare/skills": {
+   "etoiles": 3823,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-17"
+  },
+  "expo/skills": {
+   "etoiles": 4491,
+   "licence": "MIT",
+   "maj": "2026-12-18"
+  },
+  "figma/mcp-server-guide": {
+   "etoiles": 2680,
+   "licence": null,
+   "maj": "2026-12-17"
+  },
+  "getsentry/plugin-claude": {
+   "etoiles": 5,
+   "licence": "MIT",
+   "maj": "2026-12-29"
+  },
+  "github/github-mcp-server": {
+   "etoiles": 35647,
+   "licence": "MIT",
+   "maj": "2026-12-30"
+  },
+  "huggingface/skills": {
+   "etoiles": 11593,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-29"
+  },
+  "microsoft/playwright-mcp": {
+   "etoiles": 41678,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-28"
+  },
+  "mongodb/agent-skills": {
+   "etoiles": 225,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-30"
+  },
+  "morluto/rea": {
+   "etoiles": 516769,
+   "licence": "MIT",
+   "maj": "2026-12-30"
+  },
+  "neondatabase/agent-skills": {
+   "etoiles": 132,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-30"
+  },
+  "netlify/context-and-tools": {
+   "etoiles": 66,
+   "licence": "MIT",
+   "maj": "2026-12-30"
+  },
+  "obra/superpowers": {
+   "etoiles": 345920,
+   "licence": "MIT",
+   "maj": "2026-12-25"
+  },
+  "pbakaus/impeccable": {
+   "etoiles": 133681,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-29"
+  },
+  "prisma/claude-plugin": {
+   "etoiles": 0,
+   "licence": null,
+   "maj": "2026-12-30"
+  },
+  "railwayapp/railway-skills": {
+   "etoiles": 350,
+   "licence": "MIT",
+   "maj": "2026-12-18"
+  },
+  "resend/resend-skills": {
+   "etoiles": 229,
+   "licence": "MIT",
+   "maj": "2026-12-29"
+  },
+  "shadcn-ui/ui": {
+   "etoiles": 132057,
+   "licence": "MIT",
+   "maj": "2026-12-29"
+  },
+  "stripe/ai": {
+   "etoiles": 2179,
+   "licence": "MIT",
+   "maj": "2026-12-24"
+  },
+  "supabase-community/supabase-plugin": {
+   "etoiles": 78,
+   "licence": null,
+   "maj": "2026-10-16"
+  },
+  "upstash/context7": {
+   "etoiles": 67169,
+   "licence": "MIT",
+   "maj": "2026-12-30"
+  },
+  "vercel-labs/agent-desktop": {
+   "etoiles": 29757,
+   "licence": "Apache-2.0",
+   "maj": "2026-12-29"
+  },
+  "vercel/vercel-plugin": {
+   "etoiles": 386,
+   "licence": null,
+   "maj": "2026-12-29"
+  },
+  "yuting0624/antigravity-for-claude-code": {
+   "etoiles": 612,
+   "licence": "MIT",
+   "maj": "2026-12-29"
+  }
+ }
+}

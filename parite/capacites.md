@@ -126,3 +126,56 @@ C’est une lecture, pas une mesure. La mesure sur dix situations est dans [comp
 | `dev-atelier:video-presentation` | personnel | video-presentation | Même kit, sans dépendance à Linux ; en plus, un moteur dessiné et un film d’exemple complet | `playwright-core` s’installe dans chaque film au lieu d’être livré |
 | `dev-atelier:voix-off` | personnel | voix-off | Répliques, calcul, réécoute, instant des mots, série sur Colab ; trois moteurs au lieu d’un | les enregistrements de voix ne sont pas publiés : origine non prouvée. Le moteur par défaut change, l’ancien interdisant l’usage commercial |
 | `dev-jeux:godot` | personnel | godot | Serveur MCP installé par projet ; en plus, un contrôle sans serveur |  |
+| `catalogue` | antigravity | antigravity | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | migrate-to-antigravity | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | antigravity-delegate | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | cancel | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | cloud-run-debug | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | delegate | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | media | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | migrate | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | research | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | result | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | review | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | setup | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | status | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | SessionStart | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | antigravity | UserPromptSubmit | `antigravity` au catalogue | s’installe à part, sans modification |
+| `catalogue` | clangd-lsp | clangd-lsp | `clangd-lsp` au catalogue | s’installe à part, sans modification |
+| `catalogue` | ecc | chrome-devtools | `chrome-devtools-mcp` au catalogue | s’installe à part, sans modification |
+| `catalogue` | gemini | code | Plugin personnel non publié : reste installé chez son auteur. Au catalogue, `banana-claude` pour les images | s’installe à part, sans modification |
+| `catalogue` | gemini | image | Plugin personnel non publié : reste installé chez son auteur. Au catalogue, `banana-claude` pour les images | s’installe à part, sans modification |
+| `catalogue` | gemini | inspire | Plugin personnel non publié : reste installé chez son auteur. Au catalogue, `banana-claude` pour les images | s’installe à part, sans modification |
+| `catalogue` | gemini | retouche | Plugin personnel non publié : reste installé chez son auteur. Au catalogue, `banana-claude` pour les images | s’installe à part, sans modification |
+| `catalogue` | gemini | texture | Plugin personnel non publié : reste installé chez son auteur. Au catalogue, `banana-claude` pour les images | s’installe à part, sans modification |
+| `catalogue` | gemini | gemini | Plugin personnel non publié : reste installé chez son auteur. Au catalogue, `banana-claude` pour les images | s’installe à part, sans modification |
+| `catalogue` | personnel | agent-desktop | `agent-desktop` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | design-taste-frontend | `taste-skill` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | impeccable | `impeccable` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | reverse-engineer-anything | `rea` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | impeccable-asset-producer | `impeccable` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | impeccable-documenter | `impeccable` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | impeccable-finish-reviewer | `impeccable` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | impeccable-manual-edit-applier | `impeccable` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | vercel | `vercel` au catalogue | s’installe à part, sans modification |
+| `catalogue` | personnel | github | `github` au catalogue | s’installe à part, sans modification |
+| `catalogue` | stripe | connect-recommend | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | connect-required-verification-information | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | metronome | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | stripe-apps | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | stripe-best-practices | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | stripe-directory | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | stripe-docs | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | stripe-pay | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | stripe-projects | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | upgrade-stripe | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | company-researcher | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | explain-error | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | test-cards | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | SessionStart | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | PostToolUse | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | PostToolUseFailure | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | PostToolBatch | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | UserPromptSubmit | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | stripe | stripe | `stripe` au catalogue, plugin de l’éditeur, inchangé | s’installe à part, sans modification |
+| `catalogue` | typescript-lsp | typescript-lsp | `typescript-lsp` au catalogue | s’installe à part, sans modification |

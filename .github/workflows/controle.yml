@@ -27,6 +27,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 outils/controler.py
+      - run: python3 outils/catalogue.py --verifier
 
   noyau:
     name: Garde-fous et mémoire (${{ matrix.systeme }}, Node ${{ matrix.node }})
@@ -72,10 +73,19 @@ jobs:
           done
       - name: Installer dans un dossier neuf
         run: |
-          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/neuf"
-          claude plugin marketplace add ./
-          claude plugin install dev-complet@studio-dev
-          for pack in dev-jeux dev-atelier; do claude plugin install "$pack@studio-dev"; done
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/un dossier neuf" STUDIO_DEV_SOURCE="$PWD"
+          if [ "$RUNNER_OS" = Windows ]; then STUDIO_DEV_SOURCE="$(cygpath -m "$PWD")"; fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            # Deux PowerShell : celui de Windows, puis le récent. La relance met à jour.
+            export STUDIO_DEV_PACKS="jeux atelier"
+            for coquille in powershell pwsh; do
+              $coquille -NoProfile -ExecutionPolicy Bypass -Command 'Get-Content -Raw -Encoding UTF8 installer.ps1 | Invoke-Expression'
+            done
+          else
+            bash -s -- jeux atelier < installer.sh
+            bash installer.sh
+          fi
+          grep -q '"autoUpdate": true' "$CLAUDE_CONFIG_DIR/settings.json"
           for plugin in plugins/*/; do
             claude plugin list | grep "$(basename "$plugin")@studio-dev"
           done

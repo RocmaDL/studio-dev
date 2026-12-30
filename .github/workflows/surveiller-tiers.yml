@@ -1,0 +1,41 @@
+name: Surveiller les extensions des autres
+
+# Chaque lundi : étoiles, licences, dépôts disparus ou archivés, liens morts.
+# Rien n’est mis à jour tout seul. S’il y a une décision à prendre, l’exécution échoue et GitHub prévient par mail.
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# « shell: bash » écrit en toutes lettres : sans lui, une panne au milieu d’un « | » passerait inaperçue.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Catalogue
+        id: catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 outils/catalogue.py --actualiser | tee releve.txt
+          { echo "## Catalogue"; echo '```'; cat releve.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          ! grep -q "À DÉCIDER" releve.txt
+      - name: Liens
+        if: always()
+        run: |
+          code=0
+          python3 outils/liens.py > liens.txt || code=$?
+          { echo "## Liens"; echo '```'; cat liens.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat liens.txt
+          exit $code

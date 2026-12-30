@@ -5,7 +5,7 @@ description: À utiliser à la première ouverture de Studio Dev, ou quand la pe
 
 # Démarrer
 
-But : en dix minutes, un ordinateur prêt et un premier vrai résultat. Fais tout toi-même ; elle se connecte à ses comptes et tape ses mots de passe. Copie un fichier de réglages avant de le modifier.
+But : en dix minutes, un ordinateur prêt et un premier vrai résultat. Fais tout toi-même ; elle se connecte à ses comptes et tape ses mots de passe. Les réglages passent par `regler.mjs`, qui garde une copie de l’ancien fichier.
 
 ## 1. Regarder
 
@@ -28,15 +28,18 @@ Une seule fenêtre de questions, sans jargon :
 
 ## 3. Régler
 
-Propose, et applique après un oui, car ces réglages valent partout :
-- **le mode Auto**, pour avancer sans demander à chaque geste ; les garde-fous du studio restent actifs ;
-- **la barre d’état du terminal** : copie `${CLAUDE_SKILL_DIR}/scripts/barre-etat.mjs` dans `~/.studio-dev/`, puis ajoute à `~/.claude/settings.json` :
-
-```json
-{ "statusLine": { "type": "command", "command": "node \"CHEMIN/.studio-dev/barre-etat.mjs\"" } }
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/regler.mjs" --maj --barre --auto
 ```
 
-Remplace `CHEMIN` par son dossier personnel, avec des barres `/` même sous Windows. Une barre d’état existe déjà : garde-la.
+Propose, et applique après un oui, car ces réglages valent partout :
+- `--maj` : le studio se met à jour seul ;
+- `--auto` : le mode Auto au départ, pour avancer sans demander à chaque geste ; les garde-fous du studio restent actifs ;
+- `--barre` : la barre d’état du terminal (`barre-etat.mjs`), sauf s’il y en a déjà une.
+
+Ne passe que les options acceptées. Si `settings.json` est illisible, montre l’erreur et répare-le avec son accord.
+
+La personne se sert aussi de T3 Code ou d’un autre agent ? `node "${CLAUDE_SKILL_DIR}/scripts/lier.mjs"` y relie les skills sans rien écraser ; `--retirer` les enlève.
 
 ## 4. Premier résultat
 
