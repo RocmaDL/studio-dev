@@ -1,0 +1,109 @@
+{
+  "name": "dev",
+  "displayName": "Studio Dev",
+  "version": "0.1.0",
+  "description": "Le noyau : un tech lead qui choisit et explique, une mémoire par projet, et des garde-fous contre les erreurs connues des agents de code.",
+  "author": {
+    "name": "RocmaDL",
+    "url": "https://github.com/RocmaDL"
+  },
+  "homepage": "https://github.com/RocmaDL/studio-dev",
+  "repository": "https://github.com/RocmaDL/studio-dev",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "développement",
+    "full stack",
+    "vibe coding",
+    "mémoire",
+    "garde-fous",
+    "français"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "cartes": {
+      "type": "string",
+      "title": "Cartes de culture",
+      "description": "De petites explications des choix et des notions, au fil du travail. discret : seulement l’essentiel. bavard : plus d’exemples. aucun : pas de carte.",
+      "options": [
+        "discret",
+        "normal",
+        "bavard",
+        "aucun"
+      ],
+      "default": "normal"
+    },
+    "methode": {
+      "type": "boolean",
+      "title": "Méthode de travail",
+      "description": "Donne à Claude, au début de chaque séance, la façon de travailler du studio.",
+      "default": true
+    },
+    "destruction": {
+      "type": "boolean",
+      "title": "Demander avant de détruire",
+      "description": "Demande ton accord avant une commande qui efface des fichiers, une base ou l’historique.",
+      "default": true
+    },
+    "secrets": {
+      "type": "boolean",
+      "title": "Refuser les clés en clair",
+      "description": "Bloque une clé d’accès écrite dans le code ou sur le point d’entrer dans un commit.",
+      "default": true
+    },
+    "paquets": {
+      "type": "boolean",
+      "title": "Vérifier les paquets",
+      "description": "Vérifie qu’un paquet npm ou PyPI existe avant de l’installer. Seul son nom est envoyé au registre public.",
+      "default": true
+    },
+    "essais": {
+      "type": "boolean",
+      "title": "Protéger les essais",
+      "description": "Demande ton accord avant de supprimer, d’ignorer ou de vider un essai.",
+      "default": true
+    },
+    "reglages": {
+      "type": "boolean",
+      "title": "Protéger les contrôles",
+      "description": "Demande ton accord avant d’affaiblir les types, le lint, le build ou la CI.",
+      "default": true
+    },
+    "commit": {
+      "type": "boolean",
+      "title": "Contrôler avant un commit",
+      "description": "Lance lint et build s’ils existent, et bloque le commit s’ils échouent.",
+      "default": true
+    },
+    "motifs": {
+      "type": "boolean",
+      "title": "Signaler les défauts connus",
+      "description": "Signale à Claude une erreur avalée, une table ouverte à tous ou une requête dangereuse.",
+      "default": true
+    },
+    "preuve": {
+      "type": "boolean",
+      "title": "Exiger une preuve",
+      "description": "Renvoie Claude au travail, deux fois au plus, s’il conclut sans avoir contrôlé son code.",
+      "default": true
+    },
+    "notifications": {
+      "type": "boolean",
+      "title": "Notifications du terminal",
+      "description": "Prévient par une notification quand un travail de plus de 20 secondes se termine ou attend une réponse.",
+      "default": true
+    },
+    "ligne": {
+      "type": "boolean",
+      "title": "Ligne de projet",
+      "description": "Affiche les étapes du projet au-dessus du message.",
+      "default": true
+    },
+    "equipage": {
+      "type": "boolean",
+      "title": "Ouvrir l’équipage au démarrage",
+      "description": "Affiche à droite les agents et les tâches en cours.",
+      "default": true
+    }
+  }
+}

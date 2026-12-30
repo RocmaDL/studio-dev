@@ -1,0 +1,46 @@
+# Studio Dev
+
+Un environnement [Claude Code](https://code.claude.com) pour créer des SaaS, des sites et des jeux quand on débute : Claude tient le rôle du développeur senior, choisit, explique en deux phrases et évite les erreurs connues des agents de code. Tout est en français.
+
+> **En construction.** Seul le noyau, `dev`, est écrit. Les packs code, interface, marché, jeux et atelier arrivent ensuite. La [conception](docs/conception/2026-12-30-studio-dev.md) dit où va le projet.
+
+## Ce que fait le noyau
+
+- **Il avance sans interrogatoire.** Tu dis ton idée comme elle vient, Claude complète, choisit la technique et montre son choix.
+- **Il explique en passant.** De petites cartes, jamais d’exercice :
+  > 💡 **Index** : j’en ai mis un sur `email`. Sans lui, la base relit toute la table à chaque connexion. *Coût : des écritures un peu plus lentes.*
+- **Il se souvient.** Décisions, pièges et prochaine étape restent dans ton projet, en fichiers texte que tu peux lire.
+- **Il se surveille.** Des garde-fous refusent une clé secrète dans le code ou un paquet qui n’existe pas, et demandent avant une commande qui détruit.
+- **Il montre où tu en es.** Un bandeau suit les étapes du projet, un panneau montre les agents au travail, un carnet garde les notions vues.
+
+## Installer
+
+Il faut Claude Code et [Node](https://nodejs.org) 20 ou plus. Dans Claude Code :
+
+```
+/plugin install dev --marketplace RocmaDL/studio-dev
+```
+
+Puis dis : « Aide-moi à démarrer ».
+
+## Les garde-fous
+
+| Situation | Effet |
+|---|---|
+| Clé d’accès dans le code ou un commit | refuse |
+| Paquet npm ou PyPI introuvable | refuse |
+| `lint` ou `build` en échec avant un commit | refuse |
+| Commande qui efface des fichiers, une base ou l’historique | demande |
+| Essai supprimé, ignoré ou vidé ; contrôle affaibli | demande |
+| « C’est fini » sans contrôle lancé | renvoie Claude au travail, deux fois au plus |
+| Erreur avalée, table ouverte à tous, requête dangereuse | signale à Claude |
+
+Chacun se coupe dans les options du plugin. Ils rattrapent des étourderies ; ils ne remplacent ni un audit de sécurité, ni une sauvegarde.
+
+## Tes données
+
+Rien ne part vers ce projet. La mémoire reste sur ton ordinateur : `~/.studio-dev/` pour toi, `.studio-dev/` dans chaque projet, ignoré par Git. Un seul contrôle va sur internet : il envoie le nom d’un paquet au registre public npm ou PyPI pour savoir s’il existe.
+
+## Licence
+
+[MIT](LICENSE). Les travaux dont ce projet s’inspire sont cités dans [CREDITS.md](CREDITS.md). Pour l’entretien : [MAINTENIR.md](MAINTENIR.md).

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "studio-dev",
+  "description": "Un tech lead, un passeur et un associé pour un développeur junior qui crée des SaaS, des sites et des jeux avec Claude. En français.",
+  "owner": {
+    "name": "RocmaDL",
+    "url": "https://github.com/RocmaDL"
+  },
+  "plugins": [
+    {
+      "name": "dev",
+      "displayName": "Studio Dev",
+      "source": "./plugins/dev",
+      "description": "Le noyau : un tech lead qui choisit et explique, une mémoire par projet, et des garde-fous contre les erreurs connues des agents de code.",
+      "category": "development"
+    }
+  ]
+}

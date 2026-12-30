@@ -17,7 +17,8 @@ function estControle(outil, entree) {
   })
 }
 
-export const nouvelleDemande = etat => ({ ...etat, relances: 0 })
+/** Un manque déjà signalé ne revient pas à la demande suivante ; un manque jamais signalé, si. */
+export const nouvelleDemande = etat => ({ ...etat, relances: 0, ...(etat.relances ? { change: 0, enEchec: false } : {}) })
 
 export function noter(etat, outil, entree, aReussi) {
   const rang = (etat.rang ?? 0) + 1

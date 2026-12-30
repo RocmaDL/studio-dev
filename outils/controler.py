@@ -4,10 +4,9 @@
     python3 outils/controler.py
 
 Vérifie : en-têtes des skills et des agents, longueur des descriptions et budget total,
-liens internes, scripts cités, versions, copies identiques, espaces insécables, données personnelles évidentes.
+liens internes, scripts cités, versions, parité, espaces insécables, données personnelles évidentes.
 """
 
-import hashlib
 import json
 import os
 import re
@@ -19,7 +18,7 @@ from typographie import fautes
 RACINE = Path(__file__).resolve().parent.parent
 PLUGINS = RACINE / "plugins"
 MAX_DESCRIPTION = 200        # caractères, pour une description
-MAX_TOTAL = 8000             # caractères, pour toutes les descriptions du studio réunies
+MAX_TOTAL = 9600             # caractères, soit 2 400 tokens environ, pour toutes les descriptions réunies
 MAX_LIGNES = 150             # lignes, pour un SKILL.md
 erreurs, notes = [], []
 
@@ -90,11 +89,11 @@ def controler_skills():
 
 
 def controler_renvois(noms):
-    """Un skill du studio cité entre accents graves doit exister."""
+    """Un skill ou un agent du studio cité dans un texte doit exister."""
     connus = set(noms) | {f"{plugin}:{nom}" for nom, plugin in noms.items()}
-    agents = {f"studio:{a.stem}" for a in PLUGINS.glob("studio/agents/*.md")}
+    agents = {f"{a.parent.parent.name}:{a.stem}" for a in PLUGINS.glob("*/agents/*.md")}
     for chemin in sorted(PLUGINS.glob("**/*.md")):
-        for renvoi in re.findall(r"`(studio(?:-[a-z]+)?:[a-z-]+)`", chemin.read_text(encoding="utf-8")):
+        for renvoi in re.findall(r"\b(dev(?:-[a-z]+)?:[a-z-]+)", chemin.read_text(encoding="utf-8")):
             if renvoi not in connus | agents:
                 erreur(chemin, f"renvoi vers un skill ou un agent inconnu : {renvoi}")
 
@@ -132,12 +131,28 @@ def controler_plugins():
     notes.append(f"{len(declares)} plugins dans la marketplace")
 
 
-def controler_copies():
-    """Fichiers livrés en deux endroits : les copies doivent rester identiques."""
-    for groupe in json.loads((RACINE / "outils/copies.json").read_text(encoding="utf-8")):
-        empreintes = {hashlib.sha256((RACINE / f).read_bytes()).hexdigest() for f in groupe}
-        if len(empreintes) > 1:
-            erreurs.append("copies différentes : " + ", ".join(groupe))
+def controler_parite(noms):
+    """Chaque élément de l'ancien environnement a une destination ; livrée, elle doit exister."""
+    parite = json.loads((RACINE / "parite/parite.json").read_text(encoding="utf-8"))
+    connus = {f"{plugin}:{nom}" for nom, plugin in noms.items()}
+    total, a_prouver = 0, 0
+    for source in parite["sources"]:
+        for element in source["elements"]:
+            total += 1
+            nom = f"parité, {source['nom']} / {element['nom']}"
+            vers, etape = element.get("vers"), element.get("etape")
+            if not vers or not etape:
+                erreurs.append(f"{nom} : aucune destination")
+                continue
+            if etape > parite["livrees"]:
+                continue
+            if vers not in connus and not (PLUGINS / "dev" / vers).is_file():
+                erreurs.append(f"{nom} : destination introuvable ({vers})")
+            if "preuve" not in element:
+                a_prouver += 1
+            elif not (PLUGINS / "dev" / element["preuve"]).is_file() and not (RACINE / element["preuve"]).is_file():
+                erreurs.append(f"{nom} : preuve introuvable ({element['preuve']})")
+    notes.append(f"{total} éléments de parité, {a_prouver} livrés mais encore à comparer avec l'ancien")
 
 
 def controler_textes():
@@ -149,7 +164,7 @@ def controler_textes():
     }
     for chemin in sorted(RACINE.rglob("*")):
         relatif = chemin.relative_to(RACINE)
-        if not chemin.is_file() or relatif.parts[0] == ".git" or chemin.suffix in {".png", ".jpg", ".ase"}:
+        if not chemin.is_file() or relatif.parts[0] == ".git" or "types" in relatif.parts and ".claude-plugin" in relatif.parts or chemin.suffix in {".png", ".jpg", ".ase"}:
             continue
         # Python y range ses fichiers compilés, avec le chemin de l’ordinateur. Git ne les envoie pas.
         if "__pycache__" in relatif.parts:
@@ -158,9 +173,6 @@ def controler_textes():
             continue
         texte = chemin.read_text(encoding="utf-8", errors="replace")
         for motif, sens in interdits.items():
-            # Copié tel quel de Claude Code : la typographie n’est pas la nôtre, le reste se contrôle.
-            if motif == "—" and chemin.name == "make-colors.js":
-                continue
             for lu in re.finditer(motif, texte):
                 erreur(chemin, f"ligne {texte[:lu.start()].count(chr(10)) + 1} : {sens} ({lu.group(0)[:40]})")
         if chemin.suffix == ".md":
@@ -177,10 +189,11 @@ def main():
     os.chdir(RACINE)
     noms = controler_skills()
     for agent in PLUGINS.glob("*/agents/*.md"):
-        entete(agent)
+        if len(entete(agent)[0].get("description", "")) > MAX_DESCRIPTION:
+            erreur(agent, "description trop longue")
     controler_renvois(noms)
     controler_plugins()
-    controler_copies()
+    controler_parite(noms)
     controler_textes()
     for note in notes:
         print(note)

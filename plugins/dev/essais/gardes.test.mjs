@@ -52,7 +52,7 @@ test('secrets : refuse les vrais, ignore les exemples', () => {
   ]) assert.equal(secretsDans(`const cle = "${s}"`).length, 1, s.slice(0, 8))
   for (const s of [
     colle('sk_', 'live_', 'xxxxxxxxxxxxxxxxxxxxxxxx'), colle('AKI', 'AIOSFODNN7', 'EXAMPLE'), 'postgres://postgres:postgres@localhost:5432/app', 'postgres://user:password@host/db',
-    'postgres://${USER}:${PASS}@db.io/x', jeton('anon'), 'sk-votre-cle-anthropic-ici',
+    'postgres://${USER}:${PASS}@db.io/x', jeton('anon'), colle('sk-', 'votre-cle-anthropic-ici'),
   ]) assert.deepEqual(secretsDans(s), [], s.slice(0, 20))
   assert.ok(!JSON.stringify(secretsDans(colle('sk_', 'live_', '51Hq8ZtR2mXv9LkBw4NcYh'))).includes('51Hq8ZtR2mXv9'), 'la clé n’est jamais recopiée')
 })
