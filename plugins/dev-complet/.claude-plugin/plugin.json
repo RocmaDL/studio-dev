@@ -1,7 +1,7 @@
 {
   "name": "dev-complet",
   "displayName": "Studio Dev : complet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Installe d’un coup le noyau et tous les packs de Studio Dev.",
   "author": {
     "name": "RocmaDL",
@@ -19,6 +19,7 @@
   "dependencies": [
     "dev",
     "dev-code",
-    "dev-interface"
+    "dev-interface",
+    "dev-marche"
   ]
 }

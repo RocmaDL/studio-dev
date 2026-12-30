@@ -2,7 +2,7 @@
 
 Un environnement [Claude Code](https://code.claude.com) pour créer des SaaS, des sites et des jeux quand on débute : Claude tient le rôle du développeur senior, choisit, explique en deux phrases et évite les erreurs connues des agents de code. Tout est en français.
 
-> **En construction.** Le noyau et les packs code et interface sont écrits. Marché, jeux et atelier arrivent ensuite. La [conception](docs/conception/2026-12-30-studio-dev.md) dit où va le projet.
+> **En construction.** Le noyau et les packs code, interface et marché sont écrits. Jeux et atelier arrivent ensuite. La [conception](docs/conception/2026-12-30-studio-dev.md) dit où va le projet.
 
 ## Ce que fait le noyau
 
@@ -30,6 +30,7 @@ Puis dis : « Aide-moi à démarrer ».
 | [`dev`](plugins/dev/README.md) | le noyau : méthode, mémoire, garde-fous, panneaux |
 | [`dev-code`](plugins/dev-code/README.md) | déboguer, tester, sécuriser, bases de données, Git, mise en ligne |
 | [`dev-interface`](plugins/dev-interface/README.md) | concevoir, styler, animer, accessibilité, critique |
+| [`dev-marche`](plugins/dev-marche/README.md) | idées, étude de marché, prix, textes de vente, lancement |
 | [`dev-complet`](plugins/dev-complet/README.md) | tout, en une installation |
 
 ## Les garde-fous

@@ -1,6 +1,6 @@
 {
  "releve": "2026-12-30",
- "livrees": 2,
+ "livrees": 3,
  "prives": 2,
  "sources": [
   {
@@ -360,8 +360,8 @@
      "type": "skill",
      "nom": "market-research",
      "ko": 3,
-     "vers": "dev-marche",
-     "etape": 3
+     "vers": "dev-marche:etudier",
+     "etape": 3, "preuve": "parite/capacites.md"
     },
     {
      "type": "skill",

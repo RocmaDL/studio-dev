@@ -67,11 +67,14 @@ jobs:
           claude plugin validate --strict .
           for plugin in plugins/*/; do
             claude plugin validate --strict "$plugin"
-            claude plugin test "$plugin"
+            # Seuls les packs qui ont des panneaux ont des essais de ce type.
+            if [ -f "${plugin}hooks/hooks.json" ]; then claude plugin test "$plugin"; fi
           done
       - name: Installer dans un dossier neuf
         run: |
           export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/neuf"
           claude plugin marketplace add ./
-          claude plugin install dev@studio-dev
-          claude plugin list | grep "dev@studio-dev"
+          claude plugin install dev-complet@studio-dev
+          for plugin in plugins/*/; do
+            claude plugin list | grep "$(basename "$plugin")@studio-dev"
+          done

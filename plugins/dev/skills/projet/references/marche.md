@@ -2,7 +2,7 @@
 
 **Projet entier** : `docs/marche.md`. **Fonctionnalité** : `docs/features/<nom-court>/marche.md`.
 
-Si le pack `dev-marche` est installé, il fait ce travail en profondeur. Sinon, la version courte :
+Si le pack `dev-marche` est installé, ouvre `dev-marche:idees` pour trier, `dev-marche:etudier` pour approfondir. Sinon, la version courte :
 
 1. **Concurrents** : trois à cinq produits qui répondent déjà au problème, avec lien, prix, ce qu’ils font bien et mal.
 2. **Océan rouge ou bleu** : marché saturé où l’on se bat sur le prix, ou place peu occupée ? Dis ce qui le montre.

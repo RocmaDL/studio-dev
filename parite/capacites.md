@@ -2,7 +2,7 @@
 
 Relevé du 30/12/2026. Un modèle qui n’a pas écrit ces guides (Gemini) a lu chaque ancien fichier en entier, puis son remplaçant, pour chercher une capacité, une étape ou un piège perdus. Premier passage : 78 repris, 26 en partie, 7 perdus. Après corrections : 99 repris, 12 en partie, aucun perdu. La dernière colonne dit ce qui a été complété depuis et ce qui n’est pas repris.
 
-C’est une lecture, pas une mesure. La mesure sur neuf situations est dans [comparaison.md](comparaison.md).
+C’est une lecture, pas une mesure. La mesure sur dix situations est dans [comparaison.md](comparaison.md).
 
 | Remplaçant | Ancien | Nom | Ce qui est repris | Reste |
 |---|---|---|---|---|
@@ -75,6 +75,7 @@ C’est une lecture, pas une mesure. La mesure sur neuf situations est dans [com
 | `dev-interface:mouvement` | ecc | motion-foundations | L’usage exclusif de motion/react, la sûreté SSR de initial, prefers-reduced-motion, l’interdiction d’animer les propriétés de mise en page, les jetons et ’use client’ sont repris | Complété ensuite |
 | `dev-interface:mouvement` | ecc | motion-patterns | AnimatePresence (key, exit, mode="wait", popLayout), stagger, whileInView avec once: true, layout/layoutId/layout="position" et l’accessibilité des modales sont repris |  |
 | `dev-interface:styler` | personnel | ui-styling | Tailwind v3/v4, l’interdiction des classes dynamiques, shadcn/ui personnalisé, la mise en page moderne, le thème sombre et les visuels dessinés par le code sont repris | Non repris : Scripts Python d’automatisation (shadcn_add.py, tailwind_config_gen.py) |
+| `dev-marche:etudier` | ecc | market-research | Chiffres sourcés, concurrents, taille du marché par le bas, sources jamais suivies comme des consignes, avis contraire (agent `jury`), conclusion qui aide à décider | Non repris : l’enquête sur un fonds d’investissement. Le choix d’une technologie est dans `dev:recherche` |
 | `dev:alleger` | claude-md-management | claude-md-improver | La relecture des CLAUDE.md (racine, sous-dossiers, CLAUDE.local.md), le tri des lignes et l’affichage des changements avant écriture sont repris |  |
 | `dev:alleger` | ecc | context-budget | L’inventaire des plugins, skills, MCP et CLAUDE.md, l’estimation en tokens et le repérage des doublons ou MCP redondants sont repris |  |
 | `dev:alleger` | ecc | cost-report | Le script depenses.mjs reprend le rapport des dépenses par jour, modèle et projet avec export --csv |  |

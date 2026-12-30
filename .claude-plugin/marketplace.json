@@ -29,6 +29,13 @@
       "category": "development"
     },
     {
+      "name": "dev-marche",
+      "displayName": "Studio Dev : marché",
+      "source": "./plugins/dev-marche",
+      "description": "Trier ses idées, étudier un marché, fixer un prix et lancer un produit, sans rien connaître au marketing.",
+      "category": "productivity"
+    },
+    {
       "name": "dev-complet",
       "displayName": "Studio Dev : complet",
       "source": "./plugins/dev-complet",

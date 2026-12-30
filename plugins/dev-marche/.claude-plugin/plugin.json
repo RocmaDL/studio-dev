@@ -1,0 +1,24 @@
+{
+  "name": "dev-marche",
+  "displayName": "Studio Dev : marché",
+  "version": "0.1.0",
+  "description": "Trier ses idées, étudier un marché, fixer un prix et lancer un produit, sans rien connaître au marketing.",
+  "author": {
+    "name": "RocmaDL",
+    "url": "https://github.com/RocmaDL"
+  },
+  "homepage": "https://github.com/RocmaDL/studio-dev",
+  "repository": "https://github.com/RocmaDL/studio-dev",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "marketing",
+    "étude de marché",
+    "lancement",
+    "prix",
+    "français"
+  ],
+  "dependencies": [
+    "dev"
+  ]
+}
