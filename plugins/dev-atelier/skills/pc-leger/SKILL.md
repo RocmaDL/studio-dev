@@ -25,7 +25,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/garde.mjs"                # en arrière-plan :
 - **Plus de dix minutes** : `--eveil` avant la commande empêche la veille sous Linux et Mac. Sous Windows, dis-lui de régler la veille.
 - **Carte graphique ou longue série** : `dev-atelier:colab`.
 
-`lourd.mjs` et `garde.mjs` lisent la mémoire par `machine.mjs`. Code 75 : disque presque plein, ou attente trop longue. La commande n’a pas été lancée.
+`lourd.mjs` et `garde.mjs` lisent la mémoire par `machine.mjs`. Code 75 : disque presque plein, ou attente trop longue. La commande n’a pas été lancée.
 
 ## Un essai échoue
 
