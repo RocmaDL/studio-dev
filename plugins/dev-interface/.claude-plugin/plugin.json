@@ -1,0 +1,25 @@
+{
+  "name": "dev-interface",
+  "displayName": "Studio Dev : interface",
+  "version": "0.1.0",
+  "description": "Concevoir, styler, animer et critiquer une interface : une allure propre au projet, accessible, sans les clichés des sites générés.",
+  "author": {
+    "name": "RocmaDL",
+    "url": "https://github.com/RocmaDL"
+  },
+  "homepage": "https://github.com/RocmaDL/studio-dev",
+  "repository": "https://github.com/RocmaDL/studio-dev",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "interface",
+    "design",
+    "Tailwind",
+    "accessibilité",
+    "animation",
+    "français"
+  ],
+  "dependencies": [
+    "dev"
+  ]
+}

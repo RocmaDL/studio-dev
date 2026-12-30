@@ -1,0 +1,24 @@
+{
+  "name": "dev-complet",
+  "displayName": "Studio Dev : complet",
+  "version": "0.1.0",
+  "description": "Installe d’un coup le noyau et tous les packs de Studio Dev.",
+  "author": {
+    "name": "RocmaDL",
+    "url": "https://github.com/RocmaDL"
+  },
+  "homepage": "https://github.com/RocmaDL/studio-dev",
+  "repository": "https://github.com/RocmaDL/studio-dev",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "studio",
+    "full stack",
+    "français"
+  ],
+  "dependencies": [
+    "dev",
+    "dev-code",
+    "dev-interface"
+  ]
+}

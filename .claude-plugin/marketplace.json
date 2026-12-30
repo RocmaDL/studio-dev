@@ -13,6 +13,27 @@
       "source": "./plugins/dev",
       "description": "Le noyau : un tech lead qui choisit et explique, une mémoire par projet, et des garde-fous contre les erreurs connues des agents de code.",
       "category": "development"
+    },
+    {
+      "name": "dev-code",
+      "displayName": "Studio Dev : code",
+      "source": "./plugins/dev-code",
+      "description": "Déboguer, tester, sécuriser, migrer une base, livrer : les gestes d’un développeur senior, avec les pièges de chaque technologie.",
+      "category": "development"
+    },
+    {
+      "name": "dev-interface",
+      "displayName": "Studio Dev : interface",
+      "source": "./plugins/dev-interface",
+      "description": "Concevoir, styler, animer et critiquer une interface : une allure propre au projet, accessible, sans les clichés des sites générés.",
+      "category": "development"
+    },
+    {
+      "name": "dev-complet",
+      "displayName": "Studio Dev : complet",
+      "source": "./plugins/dev-complet",
+      "description": "Installe d’un coup le noyau et tous les packs de Studio Dev.",
+      "category": "development"
     }
   ]
 }

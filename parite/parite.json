@@ -1,6 +1,6 @@
 {
  "releve": "2026-12-30",
- "livrees": 1,
+ "livrees": 2,
  "prives": 2,
  "sources": [
   {
@@ -152,7 +152,7 @@
      "type": "agent",
      "nom": "code-simplifier",
      "ko": 3,
-     "vers": "dev-code",
+     "vers": "dev-code:nettoyer",
      "etape": 2
     }
    ]
@@ -165,35 +165,35 @@
      "type": "skill",
      "nom": "accessibility",
      "ko": 6,
-     "vers": "dev-interface",
+     "vers": "dev-interface:accessibilite",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "api-design",
      "ko": 13,
-     "vers": "dev-code",
+     "vers": "dev-code:serveur",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "backend-patterns",
      "ko": 13,
-     "vers": "dev-code",
+     "vers": "dev-code:serveur",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "browser-qa",
      "ko": 4,
-     "vers": "dev-code",
+     "vers": "dev-code:tester",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "click-path-audit",
      "ko": 8,
-     "vers": "dev-interface",
+     "vers": "dev-interface:critiquer",
      "etape": 2
     },
     {
@@ -207,7 +207,7 @@
      "type": "skill",
      "nom": "coding-standards",
      "ko": 13,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
@@ -235,7 +235,7 @@
      "type": "skill",
      "nom": "database-migrations",
      "ko": 12,
-     "vers": "dev-code",
+     "vers": "dev-code:base-de-donnees",
      "etape": 2
     },
     {
@@ -249,14 +249,14 @@
      "type": "skill",
      "nom": "deployment-patterns",
      "ko": 11,
-     "vers": "dev-code",
+     "vers": "dev-code:livrer",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "docker-patterns",
      "ko": 15,
-     "vers": "dev-code",
+     "vers": "dev-code:livrer",
      "etape": 2
     },
     {
@@ -270,63 +270,63 @@
      "type": "skill",
      "nom": "e2e-testing",
      "ko": 8,
-     "vers": "dev-code",
+     "vers": "dev-code:tester",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "error-handling",
      "ko": 11,
-     "vers": "dev-code",
+     "vers": "dev-code:serveur",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "frontend-a11y",
      "ko": 12,
-     "vers": "dev-interface",
+     "vers": "dev-interface:accessibilite",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "frontend-patterns",
      "ko": 15,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "git-workflow",
      "ko": 15,
-     "vers": "dev-code",
+     "vers": "dev-code:git",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "github-ops",
      "ko": 13,
-     "vers": "dev-code",
+     "vers": "dev-code:git",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "java-coding-standards",
      "ko": 11,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "jpa-patterns",
      "ko": 5,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "make-interfaces-feel-better",
      "ko": 5,
-     "vers": "dev-interface",
+     "vers": "dev-interface:finitions",
      "etape": 2
     },
     {
@@ -340,77 +340,77 @@
      "type": "skill",
      "nom": "mcp-server-patterns",
      "ko": 4,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "motion-advanced",
      "ko": 18,
-     "vers": "dev-interface",
+     "vers": "dev-interface:mouvement",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "motion-foundations",
      "ko": 10,
-     "vers": "dev-interface",
+     "vers": "dev-interface:mouvement",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "motion-patterns",
      "ko": 13,
-     "vers": "dev-interface",
+     "vers": "dev-interface:mouvement",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "nextjs-turbopack",
      "ko": 3,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "postgres-patterns",
      "ko": 4,
-     "vers": "dev-code",
+     "vers": "dev-code:base-de-donnees",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "python-patterns",
      "ko": 17,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "python-testing",
      "ko": 19,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "react-patterns",
      "ko": 11,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "react-performance",
      "ko": 18,
-     "vers": "dev-code",
+     "vers": "dev-code:accelerer",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "react-testing",
      "ko": 13,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
@@ -438,14 +438,14 @@
      "type": "skill",
      "nom": "security-review",
      "ko": 22,
-     "vers": "dev-code",
+     "vers": "dev-code:securiser",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "seo",
      "ko": 4,
-     "vers": "dev-code",
+     "vers": "dev-code:referencer",
      "etape": 2
     },
     {
@@ -466,35 +466,35 @@
      "type": "skill",
      "nom": "vite-patterns",
      "ko": 17,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "a11y-architect",
      "ko": 7,
-     "vers": "dev-interface",
+     "vers": "dev-interface:accessibilite",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "build-error-resolver",
      "ko": 5,
-     "vers": "dev-code",
+     "vers": "dev-code:reparer-build",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "database-reviewer",
      "ko": 5,
-     "vers": "dev-code",
+     "vers": "dev-code:base-de-donnees",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "doc-updater",
      "ko": 4,
-     "vers": "dev-code",
+     "vers": "dev-code:documenter",
      "etape": 2
     },
     {
@@ -508,98 +508,98 @@
      "type": "agent",
      "nom": "e2e-runner",
      "ko": 5,
-     "vers": "dev-code",
+     "vers": "dev-code:tester",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "java-build-resolver",
      "ko": 12,
-     "vers": "dev-code",
+     "vers": "dev-code:reparer-build",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "java-reviewer",
      "ko": 13,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "performance-optimizer",
      "ko": 13,
-     "vers": "dev-code",
+     "vers": "dev-code:accelerer",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "pr-test-analyzer",
      "ko": 2,
-     "vers": "dev-code",
+     "vers": "dev-code:tester",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "python-reviewer",
      "ko": 4,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "react-build-resolver",
      "ko": 11,
-     "vers": "dev-code",
+     "vers": "dev-code:reparer-build",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "react-reviewer",
      "ko": 11,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "refactor-cleaner",
      "ko": 4,
-     "vers": "dev-code",
+     "vers": "dev-code:nettoyer",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "security-reviewer",
      "ko": 5,
-     "vers": "dev-code",
+     "vers": "dev-code:securiser",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "seo-specialist",
      "ko": 3,
-     "vers": "dev-code",
+     "vers": "dev-code:referencer",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "silent-failure-hunter",
      "ko": 2,
-     "vers": "dev-code",
+     "vers": "dev-code:deboguer",
      "etape": 2
     },
     {
      "type": "agent",
      "nom": "typescript-reviewer",
      "ko": 9,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "build-fix",
      "ko": 2,
-     "vers": "dev-code",
+     "vers": "dev-code:reparer-build",
      "etape": 2
     },
     {
@@ -634,42 +634,42 @@
      "type": "commande",
      "nom": "python-review",
      "ko": 7,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "quality-gate",
      "ko": 2,
-     "vers": "dev-code",
+     "vers": "dev-code:livrer",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "react-build",
      "ko": 5,
-     "vers": "dev-code",
+     "vers": "dev-code:reparer-build",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "react-review",
      "ko": 6,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "react-test",
      "ko": 7,
-     "vers": "dev-code",
+     "vers": "dev-code:coder",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "refactor-clean",
      "ko": 3,
-     "vers": "dev-code",
+     "vers": "dev-code:nettoyer",
      "etape": 2
     },
     {
@@ -684,7 +684,7 @@
      "type": "commande",
      "nom": "review-pr",
      "ko": 1,
-     "vers": "dev-code",
+     "vers": "dev-code:git",
      "etape": 2
     },
     {
@@ -699,21 +699,21 @@
      "type": "commande",
      "nom": "security-scan",
      "ko": 3,
-     "vers": "dev-code",
+     "vers": "dev-code:securiser",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "test-coverage",
      "ko": 3,
-     "vers": "dev-code",
+     "vers": "dev-code:tester",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "update-docs",
      "ko": 3,
-     "vers": "dev-code",
+     "vers": "dev-code:documenter",
      "etape": 2
     },
     {
@@ -815,7 +815,7 @@
      "type": "skill",
      "nom": "frontend-design",
      "ko": 19,
-     "vers": "dev-interface",
+     "vers": "dev-interface:concevoir",
      "etape": 2
     }
    ]
@@ -992,8 +992,8 @@
      "type": "skill",
      "nom": "design-taste-frontend",
      "ko": 35744,
-     "vers": "dev-interface",
-     "etape": 2
+     "vers": "catalogue",
+     "etape": 5
     },
     {
      "type": "skill",
@@ -1006,8 +1006,8 @@
      "type": "skill",
      "nom": "impeccable",
      "ko": 17757,
-     "vers": "dev-interface",
-     "etape": 2
+     "vers": "catalogue",
+     "etape": 5
     },
     {
      "type": "skill",
@@ -1041,7 +1041,7 @@
      "type": "skill",
      "nom": "ui-styling",
      "ko": 167,
-     "vers": "dev-interface",
+     "vers": "dev-interface:styler",
      "etape": 2
     },
     {
@@ -1062,42 +1062,42 @@
      "type": "agent",
      "nom": "impeccable-asset-producer",
      "ko": 7,
-     "vers": "dev-interface",
-     "etape": 2
+     "vers": "catalogue",
+     "etape": 5
     },
     {
      "type": "agent",
      "nom": "impeccable-documenter",
      "ko": 3,
-     "vers": "dev-interface",
-     "etape": 2
+     "vers": "catalogue",
+     "etape": 5
     },
     {
      "type": "agent",
      "nom": "impeccable-finish-reviewer",
      "ko": 15,
-     "vers": "dev-interface",
-     "etape": 2
+     "vers": "catalogue",
+     "etape": 5
     },
     {
      "type": "agent",
      "nom": "impeccable-manual-edit-applier",
      "ko": 7,
-     "vers": "dev-interface",
-     "etape": 2
+     "vers": "catalogue",
+     "etape": 5
     },
     {
      "type": "commande",
      "nom": "deploy-check",
      "ko": 1,
-     "vers": "dev-code",
+     "vers": "dev-code:livrer",
      "etape": 2
     },
     {
      "type": "commande",
      "nom": "slop-check",
      "ko": 1,
-     "vers": "dev-interface",
+     "vers": "dev-interface:critiquer",
      "etape": 2
     },
     {
@@ -1315,7 +1315,7 @@
      "type": "skill",
      "nom": "finishing-a-development-branch",
      "ko": 8,
-     "vers": "dev-code",
+     "vers": "dev-code:git",
      "etape": 2
     },
     {
@@ -1343,21 +1343,21 @@
      "type": "skill",
      "nom": "systematic-debugging",
      "ko": 28,
-     "vers": "dev-code",
+     "vers": "dev-code:deboguer",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "test-driven-development",
      "ko": 17,
-     "vers": "dev-code",
+     "vers": "dev-code:tester",
      "etape": 2
     },
     {
      "type": "skill",
      "nom": "using-git-worktrees",
      "ko": 7,
-     "vers": "dev-code",
+     "vers": "dev-code:git",
      "etape": 2
     },
     {

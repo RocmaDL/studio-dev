@@ -1,0 +1,27 @@
+{
+  "name": "dev-code",
+  "displayName": "Studio Dev : code",
+  "version": "0.1.0",
+  "description": "Déboguer, tester, sécuriser, migrer une base, livrer : les gestes d’un développeur senior, avec les pièges de chaque technologie.",
+  "author": {
+    "name": "RocmaDL",
+    "url": "https://github.com/RocmaDL"
+  },
+  "homepage": "https://github.com/RocmaDL/studio-dev",
+  "repository": "https://github.com/RocmaDL/studio-dev",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "débogage",
+    "tests",
+    "sécurité",
+    "Postgres",
+    "React",
+    "TypeScript",
+    "Python",
+    "français"
+  ],
+  "dependencies": [
+    "dev"
+  ]
+}
