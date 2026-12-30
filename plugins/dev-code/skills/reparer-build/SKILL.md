@@ -28,6 +28,8 @@ Interdits, car ils cachent : `any`, `@ts-ignore`, `eslint-disable`, `skipLibChe
 | Styles Tailwind absents | version 3 et version 4 mélangées, dossier non surveillé |
 | Mémoire épuisée | cartes de source, ou trop de travail en parallèle, avant d’augmenter la limite |
 
+Java, Spring ou Quarkus : pièges de Lombok, de MapStruct et de l’image native dans dev-code:coder, fichier `references/java.md`.
+
 Vider un cache (`.next`, `node_modules/.vite`) aide à trancher ; si ça suffit, dis-le, la cause reste à comprendre. Réinstaller sans toucher au verrou : `npm ci`.
 
 Longue série d’erreurs : confie-la à l’agent `dev-code:reparateur`.

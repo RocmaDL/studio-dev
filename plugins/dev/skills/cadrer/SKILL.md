@@ -20,6 +20,8 @@ Résultat : une page que la personne lit en deux minutes, assez précise pour q
 
 Imagine deux ou trois façons de faire vraiment différentes, dont la plus petite qui rendrait déjà service. Retiens-en une et dis en une phrase pourquoi les autres perdent. Si voir aide plus que lire, montre un croquis en texte ou une page HTML jetable.
 
+Un doute que seule la pratique lève : un essai jetable d’une heure au plus. Il répond à la question, puis il part à la poubelle ; le vrai code repart proprement.
+
 ## La page
 
 ```markdown
@@ -35,5 +37,8 @@ Imagine deux ou trois façons de faire vraiment différentes, dont la plus petit
 Pour une fonctionnalité : `docs/features/<nom-court>/brief.md`. Pour un projet neuf, passe par `dev:projet`. Pour un petit changement, la page tient dans ta réponse, sans fichier.
 
 ## Ensuite
+
+Projet entier : fais d’abord lire la page à un agent neuf, avec une seule consigne, « qu’est-ce qui te manque pour construire ça ? ». Réponds dans la page à ce que tu peux trancher.
+
 
 Montre la page et continue avec `dev:planifier`, sauf dans deux cas où son avis passe d’abord : le travail prendra plus d’une journée, ou il revient sur une décision qu’elle a prise.

@@ -22,6 +22,8 @@ Petite étiquette en capitales au-dessus de chaque titre ; pastille « Nouveau
 
 Un cliché peut se garder s’il sert le sujet. Dis alors pourquoi.
 
+**Valeurs en dur** : cherche dans le code les couleurs, ombres et rayons absents des jetons du projet.
+
 **Silhouette** : réduis la page à 200 px de large, en noir et blanc. Si elle pourrait vendre n’importe quoi, revois la structure, pas la couleur. Changer **un** défaut franc compte plus que dix retouches.
 
 ## Les mots

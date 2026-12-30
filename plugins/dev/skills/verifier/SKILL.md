@@ -33,6 +33,13 @@ Trie ses remarques en les vérifiant dans le code :
 
 Un deuxième tour seulement si tu as corrigé quelque chose de grave. Pas de troisième : un relecteur trouve toujours quelque chose.
 
+## Décision difficile, enjeu fort
+
+- **Trancher entre deux voies** : trois agents neufs, sans se lire, un seul angle chacun : ce qui casse, ce qui est le plus simple, ce que vit la personne qui s’en sert. Donne-leur les faits, pas ta préférence. Rends une décision et l’objection la plus forte.
+- **Ne laisser passer aucune erreur** (texte publié, chiffres, migration unique) : deux relecteurs isolés, la même grille. Tu corriges jusqu’à ce que les deux acceptent, trois tours au plus.
+
+Cela coûte plusieurs agents : réserve-le à ce qui se rattrape mal.
+
 ## Rendre
 
 Trois à six lignes : ce qui a changé pour elle, la preuve (« 42 essais passent, page vue sur mobile »), où regarder, ce qui n’est pas vérifié, et la suite proposée.

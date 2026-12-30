@@ -131,10 +131,14 @@ def controler_plugins():
     notes.append(f"{len(declares)} plugins dans la marketplace")
 
 
+TABLE = "parite/capacites.md"
+
+
 def controler_parite(noms):
     """Chaque élément de l'ancien environnement a une destination ; livrée, elle doit exister."""
     parite = json.loads((RACINE / "parite/parite.json").read_text(encoding="utf-8"))
     connus = {f"{plugin}:{nom}" for nom, plugin in noms.items()}
+    table = (RACINE / TABLE).read_text(encoding="utf-8")
     total, a_prouver = 0, 0
     for source in parite["sources"]:
         for element in source["elements"]:
@@ -146,10 +150,14 @@ def controler_parite(noms):
                 continue
             if etape > parite["livrees"]:
                 continue
-            if vers not in connus and not (PLUGINS / "dev" / vers).is_file():
+            if vers not in connus and not any((pack / vers).is_file() for pack in PLUGINS.iterdir()):
                 erreurs.append(f"{nom} : destination introuvable ({vers})")
             if "preuve" not in element:
                 a_prouver += 1
+            elif element["preuve"] == TABLE:
+                # La table fait foi si elle nomme vraiment l'élément.
+                if f"| {element['nom']} |" not in table:
+                    erreurs.append(f"{nom} : absent de {TABLE}")
             elif not (PLUGINS / "dev" / element["preuve"]).is_file() and not (RACINE / element["preuve"]).is_file():
                 erreurs.append(f"{nom} : preuve introuvable ({element['preuve']})")
     notes.append(f"{total} éléments de parité, {a_prouver} livrés mais encore à comparer avec l'ancien")

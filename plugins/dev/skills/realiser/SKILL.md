@@ -12,6 +12,7 @@ Va au bout sans demander « je continue ? » entre deux tâches. Le plan et l
 - Lis le plan en entier. Une incohérence se tranche maintenant, avec une ligne dans le plan : ce que tu as décidé, pourquoi.
 - Mets le travail sur une branche si le projet est en ligne ou partagé.
 - Lance les essais existants. S’ils échouent déjà, dis-le : tu dois pouvoir distinguer tes dégâts des anciens.
+- Reprise après une coupure ou un résumé : les cases cochées et `git log` disent ce qui est fait. Ne refais rien de mémoire.
 
 ## Pour chaque tâche
 

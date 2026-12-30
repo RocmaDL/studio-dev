@@ -13,6 +13,7 @@ Vise WCAG 2.2 niveau AA. Le bon élément HTML règle la moitié du travail.
 - **Page** : `<html lang>`, un titre de page unique, `header`, `nav`, `main`, `footer`, titres sans saut de niveau, lien « Aller au contenu » en premier.
 - **Image** : `alt` dit ce qu’elle apporte, sans « image de ». Décorative : `alt=""`. Icône seule dans un bouton : `aria-label` sur le bouton, `aria-hidden` sur l’icône.
 - **Champ** : un `<label>` relié ; le texte gris du champ n’en est pas un. `autocomplete` juste. Erreur en mots, reliée par `aria-describedby`, avec `aria-invalid` ; à l’envoi, focus sur le premier champ faux.
+- **Parcours en étapes** : ne redemande pas ce qui a déjà été donné, préremplis-le. **Son ou vidéo** : rien ne démarre seul avec du son.
 - **Fenêtre** : `<dialog>` avec `showModal()`, ou un composant reconnu. Nom, focus à l’intérieur, Échap, retour du focus au bouton d’origine.
 - **Message qui apparaît** : zone `role="status"` déjà présente dans la page ; `role="alert"` pour l’urgent.
 - **Onglets, menu, liste à choix** : suis le modèle de l’ARIA Authoring Practices, flèches comprises, ou prends une bibliothèque qui le fait.

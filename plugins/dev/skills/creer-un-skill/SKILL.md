@@ -34,8 +34,9 @@ Le résultat attendu, en une phrase.
 - La description dit **quand**, pas comment, en 200 caractères au plus : elle est chargée à chaque séance.
 - Donne le but, le critère de réussite et la raison des règles. Laisse le jugement faire le reste : une liste d’étapes figées casse au premier cas imprévu.
 - Pas de majuscules pour insister. Un exemple vaut mieux qu’un adjectif.
+- Une mise en forme s’obtient par un modèle à suivre, pas par une interdiction ; un oubli, par un champ à remplir.
 - 150 lignes au plus. Le détail va dans `references/`, cité par un lien, ouvert au besoin.
-- Un calcul ou un contrôle répété devient un script dans `scripts/`.
+- Un calcul ou un contrôle répété devient un script dans `scripts/`, lancé par son interpréteur (`node scripts/x.mjs`), car le droit d’exécution se perd à la copie.
 - Aucun secret, aucune donnée de client.
 
 ## 4. Essayer

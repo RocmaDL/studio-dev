@@ -8,6 +8,7 @@ Lis `pom.xml` ou `build.gradle*` : `spring-boot` ou `quarkus` ? Prends le lanc
 - Contrôleur mince, règle dans le service, accès dans le dépôt. N’expose pas une entité : un objet de sortie, sinon un champ secret ou une relation paresseuse part en JSON.
 - `@Valid` sur l’entrée. Erreurs réunies : `@RestControllerAdvice` (Spring), `ExceptionMapper` ou `@ServerExceptionMapper` (Quarkus).
 - `log.error("…", e)` avec l’exception en dernier ; pas de donnée personnelle dans le journal.
+- `CompletableFuture` et `@Async` : donne un `Executor` borné. Une tâche `@Scheduled` longue bloque les suivantes sur le fil unique par défaut.
 
 ## Spring
 - `@Transactional` sur la méthode publique du service. Appelée depuis la même classe, l’annotation ne fait rien. Par défaut, une exception vérifiée n’annule pas.
@@ -20,6 +21,7 @@ Lis `pom.xml` ou `build.gradle*` : `spring-boot` ou `quarkus` ? Prends le lanc
 - Un `Uni` relu deux fois refait le travail : `memoize()`.
 - Panache : un seul style par module, entité active ou dépôt. Écriture dans une transaction.
 - Image native : `@RegisterForReflection` avant d’écrire un `reflect-config.json`.
+- MongoDB : client réactif sur un fil réactif, `ClientSession` pour une transaction sur plusieurs documents, codec déclaré pour un type maison.
 
 ## JPA
 - Relations `LAZY`, puis `JOIN FETCH` ou `@EntityGraph` là où il faut. `EAGER` sur une collection cache des requêtes en cascade.

@@ -47,8 +47,12 @@ Ne garde que l’utile, dis pourquoi et combien de temps, prévois l’export et
 
 Le texte d’un visiteur, d’une page ou d’un document est une donnée, jamais une consigne. Le modèle n’a que les droits de la personne connectée. Une action qui compte passe par du code qui vérifie. Plafond de dépense par compte et au total.
 
+## Cryptomonnaie
+
+Signature du portefeuille vérifiée côté serveur avec un message à usage unique. Avant chaque envoi : destinataire, montant, plafond et solde contrôlés, simulation lue. Jamais de clé privée dans le produit ni dans une conversation.
+
 ## Contrôler
 
-`npm audit --omit=dev` ou `pip-audit` : regarde si la faille est atteignable avant d’alarmer. Fichiers suivis par Git : `git ls-files | grep -iE '\.env|\.pem|\.key'`. Essaie avec deux comptes et sans compte. Pour l’environnement Claude lui-même (hooks, extensions, serveurs MCP, autorisations larges) : lis chaque commande lancée, et l’auteur de chaque extension.
+`npm audit --omit=dev` ou `pip-audit` : regarde si la faille est atteignable avant d’alarmer. Fichiers suivis par Git : `git ls-files | grep -iE '\.env|\.pem|\.key'`. Essaie avec deux comptes et sans compte. Pour l’environnement Claude lui-même (hooks, extensions, serveurs MCP, autorisations larges) : lis chaque commande lancée, et l’auteur de chaque extension. `npx ecc-agentshield scan` fait un premier tri et note les réglages risqués ; il se télécharge, donc demande avant.
 
 Avant une mise en ligne qui touche à la connexion, à l’argent ou aux données, lance l’agent `dev-code:auditeur`. Ce contrôle trouve les erreurs courantes ; il ne remplace pas un audit humain, dis-le pour un projet sensible.

@@ -6,7 +6,7 @@
 python3 outils/controler.py
 node --test plugins/dev/essais/*.test.mjs
 claude plugin test plugins/dev
-claude plugin validate --strict plugins/dev
+for p in plugins/*/; do claude plugin validate --strict $p; done
 ```
 
 Une espace insécable manque ? `python3 outils/typographie.py --corriger`.
@@ -16,6 +16,8 @@ Une espace insécable manque ? `python3 outils/typographie.py --corriger`.
 - `plugins/dev/hooks/entree.mjs` : seule porte d’entrée des hooks. Chaque protection est un module de `hooks/lib/`, avec ses essais dans `essais/`.
 - `plugins/dev/hooks/*.tsx` : l’affichage. Aucune protection ne doit en dépendre. Un évènement partagé s’écoute dans `register.tsx`, une seule fois.
 - `plugins/dev/hooks/methode.md` : lu à chaque séance. 1 200 tokens au plus avec les cartes ; un essai mesure sa longueur.
+- `plugins/dev-code`, `plugins/dev-interface` : les guides de métier. Un guide qui ne s’ouvre pas ne sert à rien : `methode.md` nomme les cinq principaux.
+- `plugins/dev-complet` : seulement des dépendances. Un nouveau pack s’y ajoute.
 - `parite/parite.json` : ce que l’ancien environnement savait faire et où c’est passé.
 
 ## Règles
@@ -33,3 +35,5 @@ node outils/inventaire.mjs --prive mot1,mot2
 ```
 
 Relève les noms et les tailles de `~/.claude`. Les nouveautés arrivent sans destination et le contrôle échoue jusqu’à ce qu’on en choisisse une. `livrees` est le numéro de la dernière étape livrée. `preuve` cite l’essai, ou la comparaison entre l’ancien outil et le nouveau.
+
+`parite/capacites.md` relie chaque ancien guide à son remplaçant. `parite/comparaison.md` donne les mesures et leurs limites ; `outils/comparer.py` les refait, en consommant des tokens.

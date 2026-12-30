@@ -44,3 +44,33 @@ test('pesée : compte les descriptions, ignore un plugin coupé', () => {
   assert.match(r.stdout, /100 {2}un@m \(1\)/)
   assert.doesNotMatch(r.stdout, /deux@m/)
 })
+
+test('depenses.mjs compte un message une seule fois et ignore les vieux', () => {
+  const config = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-depenses-'))
+  const projet = path.join(config, 'projects', 'essai', 'seance', 'subagents')
+  fs.mkdirSync(projet, { recursive: true })
+  const ligne = (id, sortie, quand) => JSON.stringify({ type: 'assistant', timestamp: quand.toISOString(), message: { id, model: 'modele-x', usage: { input_tokens: 10, cache_creation_input_tokens: 5, cache_read_input_tokens: 100, output_tokens: sortie } } })
+  const maintenant = new Date()
+  const vieux = new Date(Date.now() - 40 * 864e5)
+  fs.writeFileSync(path.join(projet, 'a.jsonl'), [ligne('m1', 3, maintenant), ligne('m1', 7, maintenant), ligne('m2', 1, maintenant), ligne('m3', 999, vieux), '{cassé "usage" "assistant"'].join('\n'))
+  const lance = spawnSync(process.execPath, [path.join(SKILLS, 'alleger/scripts/depenses.mjs'), '7', '--csv'], { encoding: 'utf8', env: { ...process.env, CLAUDE_CONFIG_DIR: config } })
+  assert.equal(lance.status, 0, lance.stderr)
+  const lignes = lance.stdout.trim().split('\n')
+  assert.equal(lignes.length, 2)
+  assert.match(lignes[1], /modele-x,essai,2,30,200,8$/)
+  fs.rmSync(config, { recursive: true, force: true })
+})
+
+test('notification : le texte part nettoyé vers l’outil du système', { skip: process.platform === 'win32' }, async () => {
+  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-notif-'))
+  const recu = path.join(dossier, 'recu')
+  const outil = path.join(dossier, process.platform === 'darwin' ? 'osascript' : 'notify-send')
+  fs.writeFileSync(outil, `#!/bin/sh\nprintf '%s ' "$@" > "${recu}"\n`, { mode: 0o755 })
+  const module = new URL('../hooks/lib/notifier.mjs', import.meta.url).href
+  spawnSync(process.execPath, ['--input-type=module', '-e', `import { notifier } from ${JSON.stringify(module)}; notifier('Fini', 'essai "$(date)" ok')`], { env: { ...process.env, PATH: `${dossier}${path.delimiter}${process.env.PATH}` } })
+  for (let i = 0; i < 50 && !(fs.existsSync(recu) && fs.readFileSync(recu, 'utf8')); i++) await new Promise(r => setTimeout(r, 50))
+  const texte = fs.readFileSync(recu, 'utf8')
+  assert.match(texte, /Fini/)
+  assert.doesNotMatch(texte, /\$\(/)
+  fs.rmSync(dossier, { recursive: true, force: true })
+})

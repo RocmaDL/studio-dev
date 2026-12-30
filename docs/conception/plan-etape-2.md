@@ -59,10 +59,18 @@ Même demande, même modèle, mêmes fichiers de départ, défauts connus d’av
 Les autres reprises sont prouvées par une table qui relie chaque capacité de la source à l’endroit où elle vit maintenant. Le dépôt dit laquelle des deux preuves vaut pour chaque élément.
 
 ## Tâches
-- [ ] 1. Extraire des sources les règles à garder.
-- [ ] 2. Écrire `dev-code`, ses références et ses agents.
-- [ ] 3. Écrire `dev-interface`, ses références et son agent.
-- [ ] 4. Marketplace, `dev-complet`, contrôle du dépôt, crédits, README.
-- [ ] 5. Preuves de parité : table des capacités et cinq comparaisons.
-- [ ] 6. Mesure du démarrage, relecture par un agent neuf, corrections.
+- [x] 1. Extraire des sources les règles à garder.
+- [x] 2. Écrire `dev-code`, ses références et ses agents.
+- [x] 3. Écrire `dev-interface`, ses références et son agent.
+- [x] 4. Marketplace, `dev-complet`, contrôle du dépôt, crédits, README.
+- [x] 5. Preuves de parité : table des capacités et cinq comparaisons.
+- [x] 6. Mesure du démarrage, relecture par un agent neuf, corrections.
 - [ ] 7. Essais verts sur trois systèmes, puis bilan.
+
+## Bilan du 30/12/2026
+- 20 skills et 3 agents écrits. 32 essais passent sous Linux. Installation complète réussie dans une configuration vierge.
+- Démarrage : environ 3 950 tokens pour les trois packs, noyau compris, soit 1 450 de plus que le noyau seul au lieu des 1 300 prévus. Le dépassement vient surtout de la méthode, qui nomme maintenant le guide à ouvrir.
+- [Comparaison](../../parite/comparaison.md) : aucun recul constaté, coût par tâche inchangé.
+- [Capacités](../../parite/capacites.md) : 7 pertes et 26 reprises partielles trouvées au premier passage, corrigées ou assumées.
+- Un relecteur neuf a vérifié les faits techniques des skills ; ses six remarques fondées sont prises en compte.
+- Pas encore vu : les refus en vraie séance, T3 Code, Windows et macOS pour les nouveaux scripts.

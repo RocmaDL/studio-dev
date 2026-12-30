@@ -38,7 +38,11 @@ Mots de passe, clés, coordonnées, tarifs négociés, avis sur une personne.
 
 ## Repérer une amélioration
 
-Un skill du studio t’a mal guidé, ou il a manqué une consigne ? Note-le dans `~/.studio-dev/observations.md` : ce qui s’est passé, ce qu’il faudrait changer, la règle générale. Ne modifie jamais les fichiers installés du studio : la prochaine version les écraserait.
+N’attends pas qu’elle te reprenne : à la fin d’un travail, demande-toi ce qui t’a fait perdre du temps. Un skill du studio t’a mal guidé, ou il a manqué une consigne ? Note-le dans `~/.studio-dev/observations.md` : ce qui s’est passé, ce qu’il faudrait changer, la règle générale. Ne modifie jamais les fichiers installés du studio : la prochaine version les écraserait.
+
+## « Pourquoi ça s’est mal passé ? »
+
+Travail refait, plan ignoré, séance trop longue ou trop chère : ouvre le journal de la séance (`~/.claude/projects/<projet>/<séance>.jsonl`, et son dossier `subagents`). Suis dans l’ordre ce qui était demandé, ce qui a été fait, où ça a dévié, quel skill aurait dû s’ouvrir. Chaque constat cite sa ligne ; sans ligne, pas de constat. Rends la cause principale et une seule règle à retenir.
 
 ## Le bilan
 
