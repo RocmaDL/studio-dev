@@ -31,7 +31,7 @@ Lis d’abord la version : `tailwindcss` dans `package.json`, et `components.js
 - `clamp()` avec une part en `rem`, pour que le zoom marche encore.
 - `100dvh` plutôt que `100vh` sur téléphone, `env(safe-area-inset-bottom)` pour une barre du bas.
 - Propriétés logiques (`margin-inline`) si une langue de droite à gauche est possible.
-- Tableau sur téléphone : défile dans son cadre, ou devient une liste. La page, elle, ne défile jamais de côté.
+- Tableau sur téléphone : défile dans son cadre, ou devient une liste. La page, elle, ne défile jamais de côté : trouve l’élément qui dépasse ; `overflow-x: hidden` sur un parent casse `position: sticky`, `clip` non.
 
 ## Clair et sombre
 

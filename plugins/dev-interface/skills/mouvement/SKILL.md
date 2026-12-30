@@ -26,7 +26,7 @@ Une animation répond à une question : d’où ça vient, où c’est parti, e
 
 Anime `transform` et `opacity`. Pas `width`, `height`, `top` ni `margin` : la page se recalcule à chaque image. Pour une hauteur : `grid-template-rows: 0fr` vers `1fr`. Essaie avec le processeur ralenti quatre fois.
 
-CSS suffit souvent : `@starting-style` pour une apparition, `view-transition` entre deux pages, `animation-timeline: view()` au défilement. Vérifie la prise en charge et prévois l’état sans animation.
+CSS suffit souvent : `@starting-style` pour une apparition, `@view-transition { navigation: auto; }` entre deux pages, avec `view-transition-name` sur l’élément commun, `animation-timeline: view()` au défilement. Vérifie la prise en charge et prévois l’état sans animation.
 
 ## Pour tout le monde
 

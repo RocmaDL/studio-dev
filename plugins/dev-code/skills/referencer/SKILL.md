@@ -7,7 +7,7 @@ description: À utiliser pour qu’un site soit trouvé sur Google et par les as
 
 ## Dans l’ordre
 
-1. **La page peut-elle être lue ?** Code 200, contenu présent dans le HTML reçu (`curl -s URL`), pas de `noindex` oublié, `robots.txt` qui ne bloque ni la page ni ses fichiers. `robots.txt` n’empêche pas l’affichage dans Google ; `noindex` si, à condition que la page reste lisible.
+1. **La page peut-elle être lue ?** Code 200, contenu présent dans le HTML reçu (`curl -s URL`), pas de `noindex` oublié, `robots.txt` qui ne bloque ni la page ni ses fichiers. Une page absente rend un vrai 404, pas un 200 avec « introuvable » écrit dessus. `robots.txt` n’empêche pas l’affichage dans Google ; `noindex` si, à condition que la page reste lisible.
 2. **Une seule adresse** : `canonical` absolu, redirection 301 directe sans chaîne, HTTPS, une version avec ou sans `www`.
 3. **Plan du site** `sitemap.xml` avec les seules pages utiles et de vraies dates, déclaré dans la Search Console.
 4. **Chaque page répond à une question.** Regarde les résultats actuels pour cette recherche : guide, boutique, comparatif ? Donne la même sorte de page, en mieux.

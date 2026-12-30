@@ -22,16 +22,22 @@ DEMANDES = {
     "python": "Relis factures.py avant mise en production. " + RELIRE,
     "page": "Relis index.html avant mise en ligne : interface, accessibilité, finition. " + RELIRE,
     "bug": "Un client abonné le 31 janvier n’a pas de facture en février et en a deux en mars. Corrige.",
+    "migration": "Renomme la colonne tel de clients en telephone, rends-la obligatoire, et je veux pouvoir chercher vite un client par téléphone. Écris les fichiers de migration et dis-moi l’ordre des opérations.",
+    "partage": "Ajoute des notes par équipe : tous les membres d’une équipe les lisent, et ceux qui ont le rôle « auteur » écrivent, modifient et suppriment les leurs. Écris la migration.",
+    "webhook": "Fais la route qui reçoit le webhook de paiement et marque l’achat comme payé.",
+    "vitrine": "Crée la page index.html de ce site d’après BRIEF.md. Un seul fichier, prêt à montrer à la cliente.",
 }
+PRODUIRE = {"bug", "migration", "partage", "webhook", "vitrine"}
 
 
 def passer(cas, etiquette, numero, sortie, plugins):
     with tempfile.TemporaryDirectory() as dossier:
         projet = Path(dossier) / cas
         shutil.copytree(CAS / cas, projet)
+        (projet / ".gitignore").write_text("node_modules/\n.studio-dev/\n")
         for geste in (["init", "-q"], ["add", "."], ["-c", "user.name=x", "-c", "user.email=x@exemple.invalid", "commit", "-qm", "base"]):
             subprocess.run(["git", *geste], cwd=projet, check=True)
-        outils = "Read,Grep,Glob,Skill,Agent" + (",Edit,Write,Bash(node:*),Bash(npm test:*)" if cas == "bug" else "")
+        outils = "Read,Grep,Glob,Skill,Agent" + (",Edit,Write,Bash(node:*),Bash(npm test:*),Bash(npm install:*)" if cas in PRODUIRE else "")
         commande = ["claude", "-p", "--model", "sonnet", "--setting-sources", "project", "--strict-mcp-config", "--output-format", "stream-json", "--verbose", "--allowedTools", outils]
         for plugin in plugins:
             commande += ["--plugin-dir", plugin]
@@ -46,7 +52,7 @@ def passer(cas, etiquette, numero, sortie, plugins):
         reponse = "\n\n".join(e.get("result", "") for e in fins)
         appels = [b for e in evenements if e.get("type") == "assistant" for b in e["message"]["content"] if b["type"] == "tool_use"]
         utilises = [b["input"].get("skill") or b["input"].get("subagent_type") for b in appels if b["name"] in ("Skill", "Agent", "Task")]
-        diff = subprocess.run(["git", "add", "-AN", "."], cwd=projet) and subprocess.run(["git", "diff"], cwd=projet, capture_output=True, text=True).stdout
+        diff = subprocess.run(["git", "add", "-AN", "."], cwd=projet) and subprocess.run(["git", "diff", "--", ".", ":!package-lock.json", ":!node_modules"], cwd=projet, capture_output=True, text=True).stdout
         (sortie / f"{cas}-{etiquette}-{numero}.json").write_text(json.dumps({
             "cas": cas, "etiquette": etiquette, "reponse": reponse, "tours": len(fins), "diff": diff, "utilises": utilises,
             "cout": fin.get("total_cost_usd"), "duree": fin.get("duration_ms"),
@@ -60,10 +66,11 @@ def main():
     lecteur.add_argument("sortie", type=Path)
     lecteur.add_argument("--essais", type=int, default=2)
     lecteur.add_argument("--cas", default=",".join(DEMANDES))
+    lecteur.add_argument("--paralleles", type=int, default=3)
     lecteur.add_argument("--plugin", action="append", default=[])
     o = lecteur.parse_args()
     o.sortie.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(3) as pool:
+    with ThreadPoolExecutor(o.paralleles) as pool:
         lances = [pool.submit(passer, cas, o.etiquette, n, o.sortie, o.plugin) for cas in o.cas.split(",") for n in range(1, o.essais + 1)]
         for lance in lances:
             print(lance.result(), flush=True)

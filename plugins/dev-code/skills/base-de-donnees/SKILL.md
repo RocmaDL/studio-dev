@@ -31,6 +31,7 @@ description: À utiliser pour un schéma, une migration, un index, des droits pa
 
 - Une requête par ligne affichée : une jointure, ou `= ANY($1)`.
 - Pagination profonde : `WHERE (creee_le, id) < ($1, $2) ORDER BY creee_le DESC, id DESC LIMIT 20`.
+- `NOT IN` avec un seul `NULL` dans la liste ne rend rien : `NOT EXISTS`. `UNIQUE` laisse passer plusieurs `NULL`, sauf `NULLS NOT DISTINCT` (Postgres 15).
 - Une fonction sur la colonne empêche l’index : index sur l’expression.
 - `pg_stat_statements` dit lesquelles coûtent le plus au total.
 

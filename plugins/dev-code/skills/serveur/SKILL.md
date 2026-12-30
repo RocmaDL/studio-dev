@@ -37,7 +37,7 @@ description: À utiliser pour créer ou relire une API, un webhook, une file, un
 
 ## Webhook
 
-Signature vérifiée sur le **corps brut**, identifiant de l’évènement gardé pour ignorer les doublons, réponse rapide, travail en file. L’ordre d’arrivée n’est pas garanti : relis l’état chez le fournisseur.
+Signature vérifiée sur le **corps brut**, comparée en temps constant (`crypto.timingSafeEqual`, `hmac.compare_digest`), identifiant de l’évènement gardé pour ignorer les doublons, réponse rapide, travail en file. L’ordre d’arrivée n’est pas garanti : relis l’état chez le fournisseur.
 
 ## Cache et file
 

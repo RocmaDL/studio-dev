@@ -30,7 +30,7 @@ Images : AVIF ou WebP, taille adaptée (`sizes`), `loading="lazy"` sauf pour la
 
 ## Mémoire qui grimpe
 
-Écouteur, minuteur ou abonnement jamais retiré ; cache sans limite ; fermeture qui garde un gros objet. Compare deux clichés du tas avant et après dix fois le même geste. Node : `node --inspect`, ou `--heapsnapshot-near-heap-limit=2`.
+Écouteur, minuteur ou abonnement jamais retiré ; cache sans limite ; fermeture qui garde un gros objet. Compare deux clichés du tas avant et après dix fois le même geste. Node : `node --inspect` sur ton poste seulement (ouvert au réseau, il laisse exécuter n’importe quel code), ou `--heapsnapshot-near-heap-limit=2`.
 
 ## Build lent
 
